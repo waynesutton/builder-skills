@@ -4,7 +4,7 @@
     { "id": "coding", "title": "Coding", "description": "How the agent thinks and writes code." },
     { "id": "security", "title": "Security", "description": "Find real attacker paths before you ship." },
     { "id": "writing", "title": "Writing", "description": "Prose that sounds like you." },
-    { "id": "sharing", "title": "Sharing", "description": "Recaps you can post." }
+    { "id": "sharing", "title": "Sharing", "description": "Recaps and proof you can post." }
   ],
   "skills": [
     { "name": "workflow", "group": "workflow", "summary": "Triage, PRD, task.md, docs sync, lessons loop" },
@@ -18,7 +18,8 @@
     { "name": "state-machines", "group": "coding", "summary": "Find implicit state machines, report moves and problems" },
     { "name": "sec-check", "group": "security", "summary": "Secret scan, function ledger, attacker path gate, fixes" },
     { "name": "write", "group": "writing", "summary": "Draft, proof, and audit prose in your voice" },
-    { "name": "wrap", "group": "sharing", "summary": "Wrapped-style recap card of your AI coding sessions, no repo names" }
+    { "name": "wrap", "group": "sharing", "summary": "Wrapped-style recap card of your AI coding sessions, no repo names" },
+    { "name": "pr-evidence", "group": "sharing", "summary": "Before and after pictures for an issue or PR, drafted, never auto posted" }
   ],
   "retired": [
     { "name": "convex", "stub": false, "replacement": ["convex"] },

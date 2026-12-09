@@ -57,9 +57,10 @@
     },
     {
       "title": "Sharing",
-      "description": "Recaps you can post.",
+      "description": "Recaps and proof you can post.",
       "skills": [
-        "wrap"
+        "wrap",
+        "pr-evidence"
       ]
     }
   ]

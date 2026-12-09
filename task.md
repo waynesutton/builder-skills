@@ -6,7 +6,7 @@ Three sections. Items move down as they land. An item moves to Completed only af
 
 Owner steps. Full commands in `MIGRATING.md`.
 
-- [ ] Commit and push 3.2.0, then `npm publish` from the repo root. Approve it on npmjs.com if npm stages it. The alias needs no republish.
+- [ ] `npm publish` 3.3.0 from the repo root. Approve it on npmjs.com if npm stages it. The alias needs no republish.
 - [ ] `cd packages/builder-skills && npm publish` for the `builder-skills` alias, then approve its staged version on npmjs.com. If npm rejects the name, drop `npx builder-skills` from the docs.
 - [ ] Optional: publish `scripts/legacy-package/` as `@waynesutton/convex-skills` 1.1.0, then run the deprecate again.
 - [ ] Check https://www.skills.sh/waynesutton/builder-skills shows the Workflow, Coding, Security, Writing, and Moved groups once its cache refreshes.
@@ -21,6 +21,8 @@ Owner steps. Full commands in `MIGRATING.md`.
 - [ ] `wrap` year cards and the options guide in `SKILL.md` and the README: done locally, not committed.
 
 ## Completed
+
+- [x] 2026-12-08 builder-skills 3.3.0. New `pr-evidence` skill (13 active): `capture.sh`, `compose.sh` with plain and `--style arrows` boards, `test.sh`. `prds/pr-evidence-skill.md`. Files: `skills/pr-evidence/`, `skills/manifest.json`, `plugin.json`, `marketplace.json`, `skills.sh.json`, `bin/cli.js`, `.codex/skills/pr-evidence`, README, AGENTS.md, GEMINI.md, docs.md, files.md, changelog.md, `package.json`. Verified: `bash skills/pr-evidence/scripts/test.sh` 80 passed 0 failed; `npm run check` 0 errors; `add pr-evidence` into a scratch folder installs the folder and its tests pass there.
 
 - [x] 2026-11-13 builder-skills 3.1.0. New `state-machines` skill (11 active) and `sec-check` rule 21 with fix pattern 20, from the implicit state machines brief. Files: `skills/state-machines/`, `skills/sec-check/SKILL.md`, `references/rules.md`, `references/patterns.md`, `skills/manifest.json`, `plugin.json`, `marketplace.json`, `skills.sh.json`, `bin/cli.js`, README, AGENTS.md, GEMINI.md, docs.md, files.md, changelog.md. Verified: `npm run check` 0 errors; `node bin/cli.js list` shows 11; `add state-machines` installs the folder with `references/problems.md`.
 

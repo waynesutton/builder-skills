@@ -21,7 +21,7 @@ Where everything in this repo is documented.
 
 ## Skills
 
-Twelve active skills. Each is `skills/<name>/SKILL.md`. Some have `references/` loaded on demand. The list lives in [skills/manifest.json](skills/manifest.json).
+Thirteen active skills. Each is `skills/<name>/SKILL.md`. Some have `references/` loaded on demand. The list lives in [skills/manifest.json](skills/manifest.json).
 
 | Skill | Group | Use when | References |
 | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Twelve active skills. Each is `skills/<name>/SKILL.md`. Some have `references/` 
 | [state-machines](skills/state-machines/SKILL.md) | Coding | Auditing status fields and flows | problems |
 | [sec-check](skills/sec-check/SKILL.md) | Security | Before deploy or a public repo | rules, audit, patterns, probe (+ scripts) |
 | [write](skills/write/SKILL.md) | Writing | Prose of any kind | formats, watchlist |
+| [pr-evidence](skills/pr-evidence/SKILL.md) | Sharing | An issue or PR needs a before and after picture | (scripts) |
 | [wrap](skills/wrap/SKILL.md) | Sharing | A recap card of your AI coding sessions | (scripts, templates, examples) |
 
 Twelve retired stubs (`convex-*`) point to the official Convex skills. The README's "Moved in 3.0" table has the map.

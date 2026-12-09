@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-08
+
+### Added
+
+- `pr-evidence` skill: picture proof for a GitHub issue or PR. Captures stills of a localhost or file page with headless Chrome, joins two to four into one labelled picture (plain tiles, or a `--style arrows` board with pill labels and arrows), writes a report, and drafts the comment and `gh` command. It never posts before the user says so. Capture refuses any address off the machine, runs Chrome with a temporary profile and no outside route, and compose refuses anything that is not a real PNG or JPEG. 80 checks in `scripts/test.sh`. Sharing group.
+
 ## [3.2.0] - 2026-12-07
 
 ### Added

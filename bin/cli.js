@@ -178,6 +178,7 @@ function startCommand(projectDir) {
     ["Before deploy, a public repo, or after AI generated code", "sec-check"],
     ["Posts, docs, READMEs, emails, commit messages", "write"],
     ["A shareable recap card of your AI coding sessions", "wrap"],
+    ["A before and after picture for an issue or PR", "pr-evidence"],
   ];
   console.log(`builder-skills router (${pkg.version})
 
