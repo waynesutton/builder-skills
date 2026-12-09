@@ -122,11 +122,20 @@ if bash "$here/compose.sh" --style arrows --out "$tmp/ar.png" "Before=$b" "After
   if [ "${aw:-0}" -eq 3200 ] && [ "${ah:-0}" -eq 1800 ]; then ok "arrows board is exactly 16:9 (${aw}x${ah})"; else bad "arrows board is exactly 16:9 (${aw:-?}x${ah:-?})"; fi
   read -r asw ash <<< "$(dims "$tmp/ar-small.png")"
   if [ "${asw:-9999}" -le 1200 ] && [ "${ash:-9999}" -le 1200 ]; then ok "arrows small copy is 1200 px or less (${asw}x${ash})"; else bad "arrows small copy is 1200 px or less (${asw:-?}x${ash:-?})"; fi
+  if [ -n "$have_magick" ]; then
+    apx() { "$have_magick" "png:$1" -format '%[hex:u.p{6,6}]' info: 2>/dev/null | cut -c1-6 | tr 'a-f' 'A-F'; }
+    if [ "$(apx "$tmp/ar.png")" = "FAF7F0" ]; then ok "arrows board is light by default"; else bad "arrows board is light by default ($(apx "$tmp/ar.png"))"; fi
+    compose --style arrows --theme dark --out "$tmp/ard.png" "Before=$b" "After=$a" >/dev/null 2>&1
+    if [ "$(apx "$tmp/ard.png")" = "12161B" ]; then ok "arrows board takes --theme dark"; else bad "arrows board takes --theme dark ($(apx "$tmp/ard.png"))"; fi
+  else
+    check "arrows board takes --theme dark" compose --style arrows --theme dark --out "$tmp/ard.png" "Before=$b" "After=$a"
+  fi
   check "arrows board takes four stills" compose --style arrows --out "$tmp/ar4.png" "1=$b" "2=$a" "3=$b" "4=$a"
   check "arrows board needs no ImageMagick or ffmpeg" env PATH="/usr/bin:/bin" bash "$here/compose.sh" --style arrows --out "$tmp/ar2.png" "Mockup=$b" "Built=$a"
 else
   skip "arrows board (no Chrome, Chromium, Edge or Brave here)"
 fi
+refuses "compose refuses an unknown theme" compose --style arrows --theme sepia --out "$tmp/x.png" "Before=$b" "After=$a"
 refuses "compose refuses an unknown style" compose --style video --out "$tmp/x.png" "Before=$b" "After=$a"
 refuses "arrows board refuses an SVG saved as .png" compose --style arrows --out "$tmp/x.png" "Before=$tmp/fake.png" "After=$a"
 

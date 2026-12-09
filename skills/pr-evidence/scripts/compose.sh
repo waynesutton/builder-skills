@@ -3,7 +3,7 @@
 # the model to read. Works offline and never uploads: the pictures can show
 # private work, so nothing here may reach a network.
 #
-#   compose.sh [--style plain|arrows] [--layout auto|16:9|vertical] --out <file.png> <label>=<image> ...
+#   compose.sh [--style plain|arrows] [--theme light|dark] [--layout auto|16:9|vertical] --out <file.png> <label>=<image> ...
 #   compose.sh --out fix.png "Before=before.png" "After=after.png"
 #   compose.sh --style arrows --out fix.png "Before=before.png" "After=after.png"
 #
@@ -14,6 +14,8 @@
 #            arrow between them, and the last one outlined. A still labelled
 #            Before is dimmed. Drawn by the same headless Chrome capture.sh
 #            uses, with the system font, so it needs no ImageMagick.
+#            --theme light (the default) is a cream board, dark a near
+#            black one. The theme changes the board, not the stills.
 #
 # Layouts:
 #   auto     keeps the joined picture at or under 16:9 (row if narrow enough,
@@ -33,13 +35,15 @@ die() { echo "compose: $*" >&2; exit 1; }
 out=""
 layout="auto"
 style="plain"
+theme="light"
 pairs=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) [ $# -ge 2 ] || die "--out needs a file"; out="$2"; shift 2 ;;
     --style) [ $# -ge 2 ] || die "--style needs plain or arrows"; style="$2"; shift 2 ;;
+    --theme) [ $# -ge 2 ] || die "--theme needs light or dark"; theme="$2"; shift 2 ;;
     --layout) [ $# -ge 2 ] || die "--layout needs auto, 16:9, or vertical"; layout="$2"; shift 2 ;;
-    -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,31p' "$0"; exit 0 ;;
     -*) die "unknown option: $1" ;;
     *) pairs+=("$1"); shift ;;
   esac
@@ -52,6 +56,7 @@ case "$layout" in
   *) die "unknown --layout: $layout (use auto, 16:9, or vertical)" ;;
 esac
 case "$style" in plain|arrows) ;; *) die "unknown --style: $style (use plain or arrows)" ;; esac
+case "$theme" in light|dark) ;; *) die "unknown --theme: $theme (use light or dark)" ;; esac
 [ "${#pairs[@]}" -ge 2 ] || die "give at least two <label>=<image> pairs"
 [ "${#pairs[@]}" -le 4 ] || die "four pictures at most, or it's too small to read"
 
@@ -110,6 +115,13 @@ if [ "$style" = "arrows" ]; then
   board_w=1600; board_h=900; pad=56; arrow_w=112
   img_w=$(( (board_w - 2 * pad - arrow_w * (n - 1)) / n ))
   img_h=$(( board_h - 2 * pad - 60 ))
+  if [ "$theme" = "dark" ]; then
+    c_bg="#12161b"; c_text="#e8e6e1"; c_pill="#1c2128"; c_line="#333b46"; c_arrow="#a8a29e"
+    c_accent="#5b8def"; c_shadow="rgba(0,0,0,.45)"; c_glow="rgba(91,141,239,.28)"
+  else
+    c_bg="#faf7f0"; c_text="#44403c"; c_pill="#fff"; c_line="#d9d3c7"; c_arrow="#57534e"
+    c_accent="#2a62c9"; c_shadow="rgba(60,50,30,.13)"; c_glow="rgba(42,98,201,.22)"
+  fi
   body=""
   for i in "${!files[@]}"; do
     ext="png"; [ "${coders[$i]}" = "jpeg" ] && ext="jpg"
@@ -117,20 +129,20 @@ if [ "$style" = "arrows" ]; then
     cls="item"
     [ "$i" -eq $((n - 1)) ] && cls="$cls last"
     [ "${labels[$i]}" = "Before" ] && cls="$cls dim"
-    [ "$i" -gt 0 ] && body+='<svg class="arrow" viewBox="0 0 112 64" width="112" height="64" fill="none" stroke="#57534e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46C34 14 68 8 94 30"/><path d="M80 12l15 19-23 5"/></svg>'
+    [ "$i" -gt 0 ] && body+='<svg class="arrow" viewBox="0 0 112 64" width="112" height="64" fill="none" stroke="'"$c_arrow"'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46C34 14 68 8 94 30"/><path d="M80 12l15 19-23 5"/></svg>'
     body+="<div class=\"$cls\"><span class=\"pill\">${labels[$i]}</span><img src=\"still-$i.$ext\" alt=\"\"></div>"
   done
   write_board() { # <file> <zoom>
     cat > "$1" <<EOF
 <!doctype html><meta charset="utf-8"><style>
 html{zoom:$2}
-html,body{margin:0;background:#faf7f0}
-.board{width:${board_w}px;height:${board_h}px;box-sizing:border-box;padding:${pad}px;display:flex;align-items:center;justify-content:center;font:500 19px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#44403c}
+html,body{margin:0;background:$c_bg}
+.board{width:${board_w}px;height:${board_h}px;box-sizing:border-box;padding:${pad}px;display:flex;align-items:center;justify-content:center;font:500 19px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:$c_text}
 .item{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.item img{display:block;max-width:${img_w}px;max-height:${img_h}px;border-radius:12px;outline:1px solid #e0dacd;box-shadow:0 10px 28px rgba(60,50,30,.13)}
-.pill{background:#fff;border:1px solid #d9d3c7;border-radius:999px;padding:5px 14px}
-.last .pill{background:#2a62c9;border-color:#2a62c9;color:#fff}
-.last img{outline:2px solid #2a62c9;box-shadow:0 14px 36px rgba(42,98,201,.22)}
+.item img{display:block;max-width:${img_w}px;max-height:${img_h}px;border-radius:12px;outline:1px solid $c_line;box-shadow:0 10px 28px $c_shadow}
+.pill{background:$c_pill;border:1px solid $c_line;border-radius:999px;padding:5px 14px}
+.last .pill{background:$c_accent;border-color:$c_accent;color:#fff}
+.last img{outline:2px solid $c_accent;box-shadow:0 14px 36px $c_glow}
 .dim{opacity:.62;transform:scale(.93)}
 .arrow{flex:none}
 </style><div class="board">$body</div>

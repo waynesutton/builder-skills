@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `pr-evidence`: `compose.sh --style arrows --theme dark` draws the arrows board on a dark ground. Light stays the default.
+
 ## [3.3.0] - 2026-12-08
 
 ### Added

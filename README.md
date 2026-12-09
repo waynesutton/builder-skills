@@ -172,6 +172,10 @@ A reviewer believes a picture faster than a paragraph. `pr-evidence` takes still
 
 ![A before and after board made by pr-evidence: the old page dimmed on the left, an arrow, the fixed page outlined on the right](skills/pr-evidence/assets/example-before-after.png)
 
+The same board with `--theme dark`:
+
+![The same before and after board on a dark ground](skills/pr-evidence/assets/example-before-after-dark.png)
+
 Install it, start your dev server, then ask your agent in plain words:
 
 ```bash
@@ -206,11 +210,12 @@ cd skills/pr-evidence   # or .claude/skills/pr-evidence after install
 bash scripts/capture.sh "http://localhost:5173/inbox" before.png
 bash scripts/capture.sh "http://localhost:5173/inbox" after.png --size 390x844 --theme dark --wait 2000
 bash scripts/compose.sh --style arrows --out fix.png "Before=before.png" "After=after.png"
+bash scripts/compose.sh --style arrows --theme dark --out fix-dark.png "Before=before.png" "After=after.png"
 bash scripts/compose.sh --out flow.png "1 Start=a.png" "2 Open=b.png" "3 Done=c.png"
-bash scripts/test.sh    # 80 checks, no outside request
+bash scripts/test.sh    # 83 checks, no outside request
 ```
 
-What it needs: Chrome, Chromium, Edge, or Brave already installed. The arrows board needs nothing else. The plain tile style also needs ImageMagick or ffmpeg. Posting with a picture needs a `gh` that has `--attach` and push access to the repo. Without those the agent posts text and you add the picture by hand. It installs nothing.
+What it needs: Chrome, Chromium, Edge, or Brave already installed. The arrows board needs nothing else, and is light unless you add `--theme dark`. The plain tile style also needs ImageMagick or ffmpeg. Posting with a picture needs a `gh` that has `--attach` and push access to the repo. Without those the agent posts text and you add the picture by hand. It installs nothing.
 
 What it will not do: record the screen, drive your real browser, capture a page on another machine, upload to an image host, or run a writing `gh` command before you say post. Chrome runs with an empty temporary profile, every outside host name mapped to nothing, and non loopback traffic sent to a dead proxy, so a captured page cannot load or send anything off your machine. No web fonts and no outside scripts. Labels use fonts already on the machine.
 

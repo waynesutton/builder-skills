@@ -7,7 +7,21 @@ description: "Makes picture proof for a GitHub issue or pull request: a before a
 
 A reviewer believes a picture faster than a paragraph. This skill takes stills of a local page, joins them into one labelled image, and drafts the comment that goes with it. You post nothing until the user says to.
 
+![A before and after board: the old page dimmed on the left, an arrow, the fixed page outlined on the right](assets/example-before-after.png)
+
 `scripts/` sits beside this file. Run the scripts with `bash`.
+
+## Quick use
+
+The user asks in plain words, for example "pr evidence: the badge no longer clips the title, PR 42" or "before and after with arrows, dark board". The whole job is two commands per picture, then a draft:
+
+```bash
+bash scripts/capture.sh "http://localhost:5173/inbox" before.png
+bash scripts/capture.sh "http://localhost:5173/inbox" after.png
+bash scripts/compose.sh --style arrows --out fix.png "Before=before.png" "After=after.png"
+```
+
+Follow the steps below for the full flow.
 
 ## Never
 
@@ -64,7 +78,7 @@ A reviewer believes a picture faster than a paragraph. This skill takes stills o
    bash scripts/compose.sh --out "$dir/flow.png" "1 Start=$dir/a.png" "2 Open=$dir/b.png" "3 Done=$dir/c.png"
    ```
 
-   Add `--style arrows` for a lighter board: the stills in one row on a 16:9 canvas, a pill label over each, an arrow between them, the last one outlined, and a still labelled `Before` dimmed. It suits two stills, or three to four narrow ones. Chrome draws it, so it needs no ImageMagick.
+   Add `--style arrows` for a lighter board: the stills in one row on a 16:9 canvas, a pill label over each, an arrow between them, the last one outlined, and a still labelled `Before` dimmed. It suits two stills, or three to four narrow ones. Chrome draws it, so it needs no ImageMagick. The board is light (cream) unless you add `--theme dark`. That flag colours the board only. The stills keep whatever theme they were captured in.
 
    ```bash
    bash scripts/compose.sh --style arrows --out "$dir/fix.png" "Before=$dir/before.png" "After=$dir/after.png"
