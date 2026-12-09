@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs'
+import { mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -58,6 +58,7 @@ test('bad input is rejected with a clear message', () => {
 // ---- themes ----
 import { THEME_IDS, THEMES, contrast, resolveTheme } from '../lib/themes.mjs'
 import { renderHtml } from '../lib/html.mjs'
+import { renderMd } from '../lib/md.mjs'
 import { periodRange } from '../lib/collect.mjs'
 import { weekdayOf } from '../lib/model.mjs'
 
@@ -135,4 +136,59 @@ test('the card makes no outside request: no scripts, no remote fonts, styles or 
     assert.ok(!/<script|<link|@import|url\(\s*['"]?https?:|(src|href)=["']https?:/i.test(html), id)
     assert.ok(!/fonts\.googleapis|fonts\.gstatic|Sora/.test(html), id)
   }
+})
+
+// ---- year ----
+test('year periods: year, last-year and a bare YYYY', () => {
+  const tz = 'America/Los_Angeles'
+  const y = periodRange('year', tz), ly = periodRange('last-year', tz), named = periodRange('2025', tz)
+  assert.equal(y.label, 'Year')
+  assert.ok(y.start.endsWith('-01-01') && y.end === periodRange('day', tz).end)
+  assert.equal(Number(ly.start.slice(0, 4)), Number(y.start.slice(0, 4)) - 1)
+  assert.ok(ly.end.endsWith('-12-31'))
+  assert.deepEqual(named, { start: '2025-01-01', end: '2025-12-31', label: 'Year' })
+  assert.equal(periodRange('last 365 days', tz).label, 'Year')
+  assert.throws(() => periodRange('2999', tz), /not started/)
+})
+
+const yearOf = (activeMonths) => {
+  const days = []
+  for (let d = new Date('2026-01-01T12:00:00Z'); d.getUTCFullYear() === 2026; d.setUTCDate(d.getUTCDate() + 1)) {
+    const hours = new Array(24).fill(0)
+    if (activeMonths.includes(d.getUTCMonth() + 1) && d.getUTCDate() === 15) hours[10] = 5
+    days.push({ date: d.toISOString().slice(0, 10), hours })
+  }
+  const turns = activeMonths.length * 5
+  return { period: { start: '2026-01-01', end: '2026-12-31' }, harness: 'Test', days, models: [{ name: 'Model A', turns }], totals: { turns } }
+}
+
+test('a year card has one row per month and says which months have data', () => {
+  const v = normalize(yearOf([11, 12]))
+  assert.equal(v.title, 'Year wrapped')
+  assert.deepEqual(v.grid.rows.map((r) => r.label), ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'])
+  assert.equal(v.grid.rows[10].hours[10], 5)
+  assert.equal(v.coverageNote, 'Data found for Nov and Dec only')
+  assert.ok(renderHtml(v, 'obsidian').includes('Data found for Nov and Dec only'))
+  assert.ok(renderHtml(v, 'editorial-light').includes('Data found for Nov and Dec only'))
+  assert.ok(renderMd(v).includes('Data found for Nov and Dec only'))
+  assert.equal(normalize(yearOf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12])).coverageNote, 'No data for Nov')
+  assert.equal(normalize(yearOf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])).coverageNote, '')
+  const off = yearOf([12]); off.period.coverageNote = false
+  assert.equal(normalize(off).coverageNote, '')
+})
+
+test('short periods are unchanged: no coverage note, day rows', () => {
+  const v = normalize(data)
+  assert.equal(v.coverageNote, '')
+  assert.equal(v.grid.mode, 'days')
+})
+
+test('log files are read in chunks, including lines that cross a chunk edge', async () => {
+  const { jsonl } = await import('../lib/adapters/common.mjs')
+  const dir = mkdtempSync(join(tmpdir(), 'wrap-jsonl-'))
+  const f = join(dir, 'big.jsonl')
+  const pad = 'é'.repeat(700_000)
+  writeFileSync(f, [1, 2, 3, 4].map((n) => JSON.stringify({ n, pad })).join('\n') + '\nnot json\n' + JSON.stringify({ n: 5 }))
+  assert.deepEqual([...jsonl(f)].map((o) => o.n), [1, 2, 3, 4, 5])
+  assert.deepEqual([...jsonl(join(dir, 'missing.jsonl'))], [])
 })

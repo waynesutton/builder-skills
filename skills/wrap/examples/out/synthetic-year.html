@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<meta name="color-scheme" content="dark">
+<title>Year wrapped · Claude Code + Codex · 2025</title>
+<style>
+/* wrap: obsidian & amber. 1200x675 CSS canvas, exported at 2x. Flat: no gradients. */
+/* System fonts only: the card makes no outside request. */
+:root {
+  --bg: #121110; --text: #f5f2eb; --muted: #8c857b;
+  --a1: #5c3d0e; --a2: #d97706; --a3: #fbbf24;
+  --accent-text: var(--a3); --c0-line: #3d2b10;
+  --bar1: #fbbf24; --bar2: #d97706; --bar3: #f5f2eb; --bar4: #5c3d0e; --bar5: #8c857b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { overflow: hidden; }
+.canvas {
+  width: 1200px; height: 675px; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+  padding: 44px 54px 30px; display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+.main { flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 64px; min-height: 0; }
+.col { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+.label { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); }
+h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 7px; }
+.lede { font-size: 16px; color: var(--muted); margin-top: 14px; }
+.lede b { color: var(--accent-text); font-weight: 700; }
+.amber { color: var(--accent-text); }
+/* bars */
+.chart .label { margin-bottom: 20px; }
+.bars { display: flex; gap: 16px; align-items: flex-end; }
+.bar { flex: 0 0 calc((100% - 64px) / 5); min-width: 0; display: flex; flex-direction: column; }
+.pct { font-size: 24px; font-weight: 700; line-height: 1; }
+.cnt { font-size: 13px; color: var(--muted); margin: 5px 0 10px; }
+.fill { border-radius: 4px; width: 100%; }
+.rank { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+.bar.first .rank, .bar.first .pct { color: var(--accent-text); }
+.mname { font-size: 13px; font-weight: 700; line-height: 1.4; margin-top: 5px; min-height: 36px; }
+/* totals */
+.totals { display: grid; grid-template-columns: 1fr 1fr 0.9fr; }
+.total .n { font-size: 24px; font-weight: 700; line-height: 1; }
+.total .t { font-size: 13px; color: var(--muted); margin-top: 7px; }
+/* grid */
+.grid .label { margin-bottom: 16px; }
+.row { display: flex; align-items: center; margin-bottom: 6px; }
+.row .day { width: 48px; flex: none; font-size: 13px; font-weight: 700; color: var(--muted); }
+.cells { flex: 1; display: grid; grid-template-columns: repeat(24, 1fr); column-gap: 4px; }
+.c { border-radius: 3px; }
+.c0 { background: var(--bg); box-shadow: inset 0 0 0 1px var(--c0-line); }
+.c1 { background: var(--a1); } .c2 { background: var(--a2); } .c3 { background: var(--a3); }
+.hours { position: relative; margin-left: 48px; height: 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.hours span { position: absolute; top: 0; white-space: nowrap; }
+/* groups */
+.groups .label { margin-bottom: 16px; }
+.g { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.g:last-child { margin-bottom: 0; }
+.g .gn { font-size: 16px; font-weight: 700; }
+.g .gm { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.g .gt { font-size: 16px; font-weight: 700; color: var(--accent-text); white-space: nowrap; padding-left: 16px; }
+/* footer */
+.footer { height: 22px; margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 13px; font-weight: 700; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="canvas" data-theme="obsidian" data-harness="Claude Code + Codex" data-ide="SYNTHETIC demo data" data-cells="288" data-active="1283">
+  <div class="main">
+    <section class="col">
+      <header>
+        <div class="kicker">CLAUDE CODE + CODEX · 2025</div>
+        <h1>Year wrapped</h1>
+        <p class="lede">Top model: <b>#1 Claude Sonnet 4.5</b> · 1,148 turns across 127 sessions</p>
+      </header>
+      <div class="chart">
+        <div class="label">Model ranking · share of 2,801 turns</div>
+        <div class="bars">
+        <div class="bar first">
+          <div class="pct">41%</div>
+          <div class="cnt">1,148</div>
+          <div class="fill" style="height:230px;background:var(--bar1)"></div>
+          <div class="rank">#1</div>
+          <div class="mname">Claude<br>Sonnet 4.5</div>
+        </div>
+        <div class="bar">
+          <div class="pct">27%</div>
+          <div class="cnt">756</div>
+          <div class="fill" style="height:151px;background:var(--bar2)"></div>
+          <div class="rank">#2</div>
+          <div class="mname">Claude<br>Opus 4.5</div>
+        </div>
+        <div class="bar">
+          <div class="pct">19%</div>
+          <div class="cnt">532</div>
+          <div class="fill" style="height:107px;background:var(--bar3)"></div>
+          <div class="rank">#3</div>
+          <div class="mname">GPT-5.1<br>Codex</div>
+        </div>
+        <div class="bar">
+          <div class="pct">9%</div>
+          <div class="cnt">252</div>
+          <div class="fill" style="height:50px;background:var(--bar4)"></div>
+          <div class="rank">#4</div>
+          <div class="mname">Gemini 3<br>Pro</div>
+        </div>
+        <div class="bar">
+          <div class="pct">4%</div>
+          <div class="cnt">113</div>
+          <div class="fill" style="height:23px;background:var(--bar5)"></div>
+          <div class="rank">#5</div>
+          <div class="mname">Claude<br>Haiku 4.5</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="col">
+      <div class="totals">
+        <div class="total"><div class="n amber">2,801</div><div class="t">Turns</div></div>
+        <div class="total"><div class="n">310</div><div class="t">Sessions</div></div>
+        <div class="total"><div class="n">30,811</div><div class="t">Tool calls</div></div>
+      </div>
+      <div class="grid">
+        <div class="label">Hour × month GitHub style grid · 1283h active</div>
+        <div class="row" style="margin-bottom:3px"><div class="day">JAN</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="3:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="7:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="8:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="9:00 · 2" data-n="2"></i><i class="c c2" style="height:9px" title="10:00 · 6" data-n="6"></i><i class="c c1" style="height:9px" title="11:00 · 4" data-n="4"></i><i class="c c1" style="height:9px" title="12:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="13:00 · 4" data-n="4"></i><i class="c c2" style="height:9px" title="14:00 · 7" data-n="7"></i><i class="c c1" style="height:9px" title="15:00 · 2" data-n="2"></i><i class="c c2" style="height:9px" title="16:00 · 6" data-n="6"></i><i class="c c1" style="height:9px" title="17:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="18:00 · 3" data-n="3"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="20:00 · 4" data-n="4"></i><i class="c c1" style="height:9px" title="21:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="22:00 · 3" data-n="3"></i><i class="c c0" style="height:9px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">FEB</div><div class="cells"><i class="c c0" style="height:9px" title="0:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="1:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="2:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="8:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="9:00 · 6" data-n="6"></i><i class="c c1" style="height:9px" title="10:00 · 4" data-n="4"></i><i class="c c2" style="height:9px" title="11:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="12:00 · 9" data-n="9"></i><i class="c c2" style="height:9px" title="13:00 · 8" data-n="8"></i><i class="c c1" style="height:9px" title="14:00 · 5" data-n="5"></i><i class="c c1" style="height:9px" title="15:00 · 1" data-n="1"></i><i class="c c2" style="height:9px" title="16:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="17:00 · 6" data-n="6"></i><i class="c c1" style="height:9px" title="18:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="20:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="22:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="23:00 · 2" data-n="2"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">MAR</div><div class="cells"><i class="c c0" style="height:9px" title="0:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="1:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="2:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="7:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="8:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="9:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="10:00 · 6" data-n="6"></i><i class="c c1" style="height:9px" title="11:00 · 5" data-n="5"></i><i class="c c2" style="height:9px" title="12:00 · 11" data-n="11"></i><i class="c c2" style="height:9px" title="13:00 · 10" data-n="10"></i><i class="c c1" style="height:9px" title="14:00 · 5" data-n="5"></i><i class="c c2" style="height:9px" title="15:00 · 7" data-n="7"></i><i class="c c2" style="height:9px" title="16:00 · 12" data-n="12"></i><i class="c c2" style="height:9px" title="17:00 · 11" data-n="11"></i><i class="c c1" style="height:9px" title="18:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="20:00 · 7" data-n="7"></i><i class="c c1" style="height:9px" title="21:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="22:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="23:00 · 6" data-n="6"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">APR</div><div class="cells"><i class="c c0" style="height:9px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="5:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="7:00 · 7" data-n="7"></i><i class="c c1" style="height:9px" title="8:00 · 1" data-n="1"></i><i class="c c3" style="height:9px" title="9:00 · 18" data-n="18"></i><i class="c c3" style="height:9px" title="10:00 · 17" data-n="17"></i><i class="c c3" style="height:9px" title="11:00 · 31" data-n="31"></i><i class="c c3" style="height:9px" title="12:00 · 18" data-n="18"></i><i class="c c3" style="height:9px" title="13:00 · 21" data-n="21"></i><i class="c c3" style="height:9px" title="14:00 · 19" data-n="19"></i><i class="c c2" style="height:9px" title="15:00 · 9" data-n="9"></i><i class="c c3" style="height:9px" title="16:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="17:00 · 22" data-n="22"></i><i class="c c1" style="height:9px" title="18:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="20:00 · 11" data-n="11"></i><i class="c c3" style="height:9px" title="21:00 · 14" data-n="14"></i><i class="c c2" style="height:9px" title="22:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="23:00 · 12" data-n="12"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">MAY</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="5:00 · 3" data-n="3"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="7:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="8:00 · 4" data-n="4"></i><i class="c c3" style="height:9px" title="9:00 · 33" data-n="33"></i><i class="c c3" style="height:9px" title="10:00 · 36" data-n="36"></i><i class="c c3" style="height:9px" title="11:00 · 27" data-n="27"></i><i class="c c3" style="height:9px" title="12:00 · 28" data-n="28"></i><i class="c c3" style="height:9px" title="13:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="14:00 · 28" data-n="28"></i><i class="c c3" style="height:9px" title="15:00 · 20" data-n="20"></i><i class="c c3" style="height:9px" title="16:00 · 33" data-n="33"></i><i class="c c3" style="height:9px" title="17:00 · 41" data-n="41"></i><i class="c c1" style="height:9px" title="18:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="19:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="20:00 · 11" data-n="11"></i><i class="c c3" style="height:9px" title="21:00 · 20" data-n="20"></i><i class="c c2" style="height:9px" title="22:00 · 11" data-n="11"></i><i class="c c3" style="height:9px" title="23:00 · 21" data-n="21"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">JUN</div><div class="cells"><i class="c c0" style="height:9px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="3:00 · 3" data-n="3"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="7:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="8:00 · 6" data-n="6"></i><i class="c c3" style="height:9px" title="9:00 · 23" data-n="23"></i><i class="c c3" style="height:9px" title="10:00 · 37" data-n="37"></i><i class="c c3" style="height:9px" title="11:00 · 32" data-n="32"></i><i class="c c3" style="height:9px" title="12:00 · 26" data-n="26"></i><i class="c c3" style="height:9px" title="13:00 · 35" data-n="35"></i><i class="c c3" style="height:9px" title="14:00 · 23" data-n="23"></i><i class="c c3" style="height:9px" title="15:00 · 31" data-n="31"></i><i class="c c3" style="height:9px" title="16:00 · 22" data-n="22"></i><i class="c c3" style="height:9px" title="17:00 · 25" data-n="25"></i><i class="c c0" style="height:9px" title="18:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="19:00 · 5" data-n="5"></i><i class="c c3" style="height:9px" title="20:00 · 14" data-n="14"></i><i class="c c3" style="height:9px" title="21:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="22:00 · 15" data-n="15"></i><i class="c c3" style="height:9px" title="23:00 · 19" data-n="19"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">JUL</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 5" data-n="5"></i><i class="c c1" style="height:9px" title="1:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="2:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="3:00 · 7" data-n="7"></i><i class="c c1" style="height:9px" title="4:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="5:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="6:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="7:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="8:00 · 3" data-n="3"></i><i class="c c3" style="height:9px" title="9:00 · 27" data-n="27"></i><i class="c c2" style="height:9px" title="10:00 · 13" data-n="13"></i><i class="c c3" style="height:9px" title="11:00 · 38" data-n="38"></i><i class="c c3" style="height:9px" title="12:00 · 22" data-n="22"></i><i class="c c3" style="height:9px" title="13:00 · 29" data-n="29"></i><i class="c c3" style="height:9px" title="14:00 · 19" data-n="19"></i><i class="c c3" style="height:9px" title="15:00 · 31" data-n="31"></i><i class="c c3" style="height:9px" title="16:00 · 34" data-n="34"></i><i class="c c3" style="height:9px" title="17:00 · 27" data-n="27"></i><i class="c c0" style="height:9px" title="18:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="19:00 · 8" data-n="8"></i><i class="c c3" style="height:9px" title="20:00 · 18" data-n="18"></i><i class="c c3" style="height:9px" title="21:00 · 15" data-n="15"></i><i class="c c3" style="height:9px" title="22:00 · 24" data-n="24"></i><i class="c c2" style="height:9px" title="23:00 · 13" data-n="13"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">AUG</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="2:00 · 4" data-n="4"></i><i class="c c1" style="height:9px" title="3:00 · 4" data-n="4"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="5:00 · 5" data-n="5"></i><i class="c c1" style="height:9px" title="6:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="7:00 · 1" data-n="1"></i><i class="c c2" style="height:9px" title="8:00 · 6" data-n="6"></i><i class="c c2" style="height:9px" title="9:00 · 10" data-n="10"></i><i class="c c2" style="height:9px" title="10:00 · 13" data-n="13"></i><i class="c c2" style="height:9px" title="11:00 · 13" data-n="13"></i><i class="c c3" style="height:9px" title="12:00 · 16" data-n="16"></i><i class="c c3" style="height:9px" title="13:00 · 23" data-n="23"></i><i class="c c2" style="height:9px" title="14:00 · 12" data-n="12"></i><i class="c c3" style="height:9px" title="15:00 · 19" data-n="19"></i><i class="c c3" style="height:9px" title="16:00 · 17" data-n="17"></i><i class="c c2" style="height:9px" title="17:00 · 11" data-n="11"></i><i class="c c1" style="height:9px" title="18:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="20:00 · 11" data-n="11"></i><i class="c c2" style="height:9px" title="21:00 · 7" data-n="7"></i><i class="c c2" style="height:9px" title="22:00 · 13" data-n="13"></i><i class="c c2" style="height:9px" title="23:00 · 7" data-n="7"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">SEP</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="1:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="2:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="3:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="4:00 · 1" data-n="1"></i><i class="c c2" style="height:9px" title="5:00 · 10" data-n="10"></i><i class="c c0" style="height:9px" title="6:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="7:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="8:00 · 4" data-n="4"></i><i class="c c3" style="height:9px" title="9:00 · 26" data-n="26"></i><i class="c c3" style="height:9px" title="10:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="11:00 · 40" data-n="40"></i><i class="c c3" style="height:9px" title="12:00 · 51" data-n="51"></i><i class="c c3" style="height:9px" title="13:00 · 39" data-n="39"></i><i class="c c3" style="height:9px" title="14:00 · 30" data-n="30"></i><i class="c c3" style="height:9px" title="15:00 · 36" data-n="36"></i><i class="c c3" style="height:9px" title="16:00 · 30" data-n="30"></i><i class="c c3" style="height:9px" title="17:00 · 40" data-n="40"></i><i class="c c1" style="height:9px" title="18:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="19:00 · 0" data-n="0"></i><i class="c c3" style="height:9px" title="20:00 · 16" data-n="16"></i><i class="c c2" style="height:9px" title="21:00 · 10" data-n="10"></i><i class="c c3" style="height:9px" title="22:00 · 17" data-n="17"></i><i class="c c3" style="height:9px" title="23:00 · 15" data-n="15"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">OCT</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="1:00 · 2" data-n="2"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="5:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="6:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="7:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="8:00 · 1" data-n="1"></i><i class="c c3" style="height:9px" title="9:00 · 24" data-n="24"></i><i class="c c2" style="height:9px" title="10:00 · 7" data-n="7"></i><i class="c c3" style="height:9px" title="11:00 · 15" data-n="15"></i><i class="c c3" style="height:9px" title="12:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="13:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="14:00 · 21" data-n="21"></i><i class="c c3" style="height:9px" title="15:00 · 22" data-n="22"></i><i class="c c3" style="height:9px" title="16:00 · 33" data-n="33"></i><i class="c c3" style="height:9px" title="17:00 · 25" data-n="25"></i><i class="c c0" style="height:9px" title="18:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="19:00 · 1" data-n="1"></i><i class="c c2" style="height:9px" title="20:00 · 8" data-n="8"></i><i class="c c1" style="height:9px" title="21:00 · 5" data-n="5"></i><i class="c c2" style="height:9px" title="22:00 · 7" data-n="7"></i><i class="c c3" style="height:9px" title="23:00 · 16" data-n="16"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">NOV</div><div class="cells"><i class="c c0" style="height:9px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:9px" title="1:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="2:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="3:00 · 5" data-n="5"></i><i class="c c0" style="height:9px" title="4:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="5:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="6:00 · 1" data-n="1"></i><i class="c c0" style="height:9px" title="7:00 · 0" data-n="0"></i><i class="c c2" style="height:9px" title="8:00 · 6" data-n="6"></i><i class="c c3" style="height:9px" title="9:00 · 14" data-n="14"></i><i class="c c2" style="height:9px" title="10:00 · 12" data-n="12"></i><i class="c c3" style="height:9px" title="11:00 · 20" data-n="20"></i><i class="c c3" style="height:9px" title="12:00 · 19" data-n="19"></i><i class="c c3" style="height:9px" title="13:00 · 29" data-n="29"></i><i class="c c3" style="height:9px" title="14:00 · 20" data-n="20"></i><i class="c c3" style="height:9px" title="15:00 · 27" data-n="27"></i><i class="c c3" style="height:9px" title="16:00 · 17" data-n="17"></i><i class="c c3" style="height:9px" title="17:00 · 33" data-n="33"></i><i class="c c0" style="height:9px" title="18:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="19:00 · 2" data-n="2"></i><i class="c c1" style="height:9px" title="20:00 · 1" data-n="1"></i><i class="c c2" style="height:9px" title="21:00 · 11" data-n="11"></i><i class="c c2" style="height:9px" title="22:00 · 13" data-n="13"></i><i class="c c2" style="height:9px" title="23:00 · 12" data-n="12"></i></div></div>
+        <div class="row" style="margin-bottom:3px"><div class="day">DEC</div><div class="cells"><i class="c c1" style="height:9px" title="0:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="1:00 · 3" data-n="3"></i><i class="c c0" style="height:9px" title="2:00 · 0" data-n="0"></i><i class="c c1" style="height:9px" title="3:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="4:00 · 3" data-n="3"></i><i class="c c1" style="height:9px" title="5:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="6:00 · 1" data-n="1"></i><i class="c c1" style="height:9px" title="7:00 · 4" data-n="4"></i><i class="c c1" style="height:9px" title="8:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="9:00 · 11" data-n="11"></i><i class="c c3" style="height:9px" title="10:00 · 17" data-n="17"></i><i class="c c3" style="height:9px" title="11:00 · 17" data-n="17"></i><i class="c c2" style="height:9px" title="12:00 · 12" data-n="12"></i><i class="c c3" style="height:9px" title="13:00 · 24" data-n="24"></i><i class="c c3" style="height:9px" title="14:00 · 21" data-n="21"></i><i class="c c3" style="height:9px" title="15:00 · 16" data-n="16"></i><i class="c c3" style="height:9px" title="16:00 · 24" data-n="24"></i><i class="c c2" style="height:9px" title="17:00 · 11" data-n="11"></i><i class="c c1" style="height:9px" title="18:00 · 3" data-n="3"></i><i class="c c2" style="height:9px" title="19:00 · 7" data-n="7"></i><i class="c c2" style="height:9px" title="20:00 · 7" data-n="7"></i><i class="c c3" style="height:9px" title="21:00 · 14" data-n="14"></i><i class="c c3" style="height:9px" title="22:00 · 16" data-n="16"></i><i class="c c3" style="height:9px" title="23:00 · 14" data-n="14"></i></div></div>
+        <div class="hours"><span style="left:calc((100% - 92px) / 24 * 0 + 0px);">12a</span><span style="left:calc((100% - 92px) / 24 * 6 + 24px + (100% - 92px) / 48);transform:translateX(-50%)">6a</span><span style="left:calc((100% - 92px) / 24 * 12 + 48px + (100% - 92px) / 48);transform:translateX(-50%)">12p</span><span style="left:calc((100% - 92px) / 24 * 18 + 72px + (100% - 92px) / 48);transform:translateX(-50%)">6p</span><span style="right:0">11p</span></div>
+      </div>
+      <div class="groups">
+        <div class="label">Year themes &amp; top model</div>
+        <div class="g"><div><div class="gn">Product app</div><div class="gm">Claude Sonnet 4.5</div></div><div class="gt">1,232 turns</div></div>
+        <div class="g"><div><div class="gn">Marketing site</div><div class="gm">Claude Opus 4.5</div></div><div class="gt">728 turns</div></div>
+        <div class="g"><div><div class="gn">Internal tools</div><div class="gm">GPT-5.1 Codex</div></div><div class="gt">504 turns</div></div>
+        <div class="g"><div><div class="gn">Experiments</div><div class="gm">Gemini 3 Pro</div></div><div class="gt">337 turns</div></div>
+      </div>
+    </section>
+  </div>
+  <footer class="footer"><span>via SYNTHETIC demo data</span><span>@example</span></footer>
+</main>
+</body>
+</html>

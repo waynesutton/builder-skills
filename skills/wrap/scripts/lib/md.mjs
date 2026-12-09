@@ -11,6 +11,7 @@ export function renderMd(v) {
   const out = []
   out.push(`# ${v.title}`, '')
   out.push(`**${v.harness}**${v.ide ? ` via ${v.ide}` : ''} · ${v.rangeText}${v.timezone ? ` (${v.timezone})` : ''}${v.handle ? ` · ${v.handle}` : ''}`, '')
+  if (v.coverageNote) out.push(`_${v.coverageNote}._`, '')
   if (v.topLine) {
     const t = v.topLine
     out.push(`Top ${t.kind}: **#1 ${t.name}** · ${fmt(t.turns)} ${unitFor(t.turns, u)}${t.sessions ? ` across ${fmt(t.sessions)} ${t.sessionWord}` : ''}`, '')

@@ -85,7 +85,7 @@ export function normalize(input) {
   const privacy = { showProjects: false, ...(w.privacy || {}) }
   const end = p.end || p.start
   const rangeText = p.display || formatRange(p.start, end)
-  const periodLabel = p.label || (w.days.length === 1 ? 'Day' : w.days.length <= 3 ? 'Weekend' : w.days.length <= 7 ? 'Week' : 'Month')
+  const periodLabel = p.label || (w.days.length === 1 ? 'Day' : w.days.length <= 3 ? 'Weekend' : w.days.length <= 7 ? 'Week' : w.days.length <= 31 ? 'Month' : w.days.length >= 360 ? 'Year' : `${w.days.length}-day`)
 
   // Models: rank by turns, keep the top 5 for bars.
   const models = (w.models || []).filter((m) => m.turns > 0).sort((a, b) => b.turns - a.turns)
@@ -118,13 +118,20 @@ export function normalize(input) {
     color: BAR_COLORS[i],
   }))
 
-  // Grid: one row per day; more than 7 days collapses into weekday rows.
+  // Grid: one row per day. More than 7 days fold into weekday rows; more than 62 days (up to 12 months)
+  // fold into month rows, so a year card shows which months have data.
   let rows = w.days.map((d) => ({ label: (d.label || weekdayOf(d.date || p.start)).toUpperCase().slice(0, 3), hours: d.hours.map(Number) }))
   const hoursCovered = rows.length * 24
   const activeHours = rows.reduce((s, r) => s + r.hours.filter((h) => h > 0).length, 0)
-  let collapsed = false
-  if (rows.length > 7) {
-    collapsed = true
+  let collapsed = false, mode = 'days'
+  const monthKeys = [...new Set(w.days.map((d) => (isDate(d.date) ? d.date.slice(0, 7) : '')))]
+  if (rows.length > 62 && monthKeys.length <= 12 && !monthKeys.includes('')) {
+    collapsed = true; mode = 'months'
+    const byMonth = new Map(monthKeys.map((k) => [k, new Array(24).fill(0)]))
+    for (const d of w.days) { const acc = byMonth.get(d.date.slice(0, 7)); d.hours.forEach((h, i) => (acc[i] += Number(h))) }
+    rows = [...byMonth].map(([k, hours]) => ({ label: MONTHS[Number(k.slice(5)) - 1], hours }))
+  } else if (rows.length > 7) {
+    collapsed = true; mode = 'weekdays'
     const byDay = new Map(WEEKDAYS.slice(1).concat('SUN').map((k) => [k, new Array(24).fill(0)]))
     for (const r of rows) { const acc = byDay.get(r.label) || byDay.get('MON'); r.hours.forEach((h, i) => (acc[i] += h)) }
     rows = [...byDay].map(([label, hours]) => ({ label, hours }))
@@ -132,6 +139,23 @@ export function normalize(input) {
   const maxCount = Math.max(0, ...rows.flatMap((r) => r.hours))
   const thresholds = bucketThresholds(w.grid, maxCount)
   rows = rows.map((r) => ({ ...r, cells: r.hours.map((n) => ({ n, b: bucketOf(n, thresholds) })) }))
+
+  // Coverage: a long period where the data starts late or stops early says so on the card,
+  // because old logs get deleted and the card would otherwise claim the whole range.
+  const active = w.days.filter((d) => isDate(d.date) && d.hours.some((h) => h > 0)).map((d) => d.date).sort()
+  const gap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5)
+  let coverageNote = ''
+  const list = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '')
+  if (typeof p.coverageNote === 'string') coverageNote = p.coverageNote
+  else if (p.coverageNote !== false && mode === 'months' && active.length) {
+    // Month rows: name the months, since one stray day would stretch a date range across empty months.
+    const has = rows.filter((r) => r.hours.some((h) => h > 0)).map((r) => title(r.label))
+    const none = rows.filter((r) => !r.hours.some((h) => h > 0)).map((r) => title(r.label))
+    if (none.length) coverageNote = none.length <= 3 ? `No data for ${list(none)}` : `Data found for ${list(has)} only`
+  }
+  else if (p.coverageNote !== false && w.days.length > 31 && active.length
+    && (gap(p.start, active[0]) >= 14 || gap(active[active.length - 1], end) >= 14))
+    coverageNote = `Data found for ${formatRange(active[0], active[active.length - 1]).replace(/[A-Z]{3}/g, title)} only`
 
   const topBar = bars[0]
   const topSessions = chartKind === 'model' ? models[0]?.sessions : null
@@ -147,6 +171,7 @@ export function normalize(input) {
     kicker: `${w.harness} · ${rangeText}`.toUpperCase(),
     rangeText,
     start: p.start, end, timezone: p.timezone || '',
+    coverageNote,
     topLine: topBar
       ? { name: topBar.name, turns: topBar.turns, sessions: topSessions, sessionWord, kind: chartKind }
       : null,
@@ -160,9 +185,9 @@ export function normalize(input) {
     ].filter(Boolean),
     grid: {
       heading: w.grid?.heading || (collapsed
-        ? `Hour × weekday GitHub style grid · ${activeHours}h active`
+        ? `Hour × ${mode === 'months' ? 'month' : 'weekday'} GitHub style grid · ${activeHours}h active`
         : `${hoursCovered} hour GitHub style grid · ${activeHours}h active`),
-      rows, thresholds, activeHours, cellCount: rows.length * 24, collapsed,
+      rows, thresholds, activeHours, cellCount: rows.length * 24, collapsed, mode,
       cellHeight: rows.length <= 2 ? 22 : Math.max(10, Math.min(22, Math.floor(150 / rows.length) - 6)),
     },
     // With no themes or aliased projects to show, the slot falls back to busiest days.

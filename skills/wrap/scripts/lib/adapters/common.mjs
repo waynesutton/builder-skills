@@ -1,6 +1,7 @@
 // Shared helpers for best-effort local adapters. Adapters only emit counts:
 // { ts: Date, kind: 'turn' | 'tool', model?, session, project? }. No prompt text leaves an adapter.
-import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs'
+import { readdirSync, statSync, existsSync, openSync, readSync, closeSync } from 'node:fs'
+import { StringDecoder } from 'node:string_decoder'
 import { join } from 'node:path'
 
 export function walk(root, test, depth = 6, out = []) {
@@ -15,13 +16,23 @@ export function walk(root, test, depth = 6, out = []) {
   return out
 }
 
+// Reads a .jsonl file a chunk at a time, so a year of large logs never sits in memory at once.
 export function* jsonl(file) {
-  let text = ''
-  try { text = readFileSync(file, 'utf8') } catch { return }
-  for (const line of text.split('\n')) {
-    if (!line.trim()) continue
-    try { yield JSON.parse(line) } catch { /* skip partial lines */ }
-  }
+  let fd
+  try { fd = openSync(file, 'r') } catch { return }
+  const buf = Buffer.allocUnsafe(1 << 20), dec = new StringDecoder('utf8')
+  const parse = function* (line) { if (line.trim()) try { yield JSON.parse(line) } catch { /* skip partial lines */ } }
+  let rest = ''
+  try {
+    for (;;) {
+      const n = readSync(fd, buf, 0, buf.length, null)
+      if (!n) break
+      const parts = (rest + dec.write(buf.subarray(0, n))).split('\n')
+      rest = parts.pop()
+      for (const line of parts) yield* parse(line)
+    }
+    yield* parse(rest + dec.end())
+  } finally { closeSync(fd) }
 }
 
 export const mtime = (p) => { try { return statSync(p).mtime } catch { return new Date(0) } }

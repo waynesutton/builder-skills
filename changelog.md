@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `wrap` skill: a Wrapped-style recap card of AI coding sessions (models ranked by turns, totals, an hourly grid, themes, optional X handle) as a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Reads Claude Code, Codex, opencode, Gemini CLI, T3 Code, Synara, bb, MonoCode, Paseo, or git. New Sharing group.
+- `wrap` year cards: `--period year`, `last-year`, or a bare year like `2025`. The title reads "Year wrapped" and the grid has one row per month. When months in a long period have no data, the card and `collect` say which ("Data found for Nov and Dec only"). New `examples/synthetic-year.json`.
+- `wrap` docs list every period, source, format, and theme option with the phrase that asks for it, in `SKILL.md` and the README.
 - The npm package now ships each skill's `templates/` and `examples/*.json`, which `wrap` needs to render.
 
 ### Fixed
@@ -22,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `wrap` names only sources with turns in the period, counts the warning line inside the period, prints Chrome's error when the PNG fails, and writes "1 turn".
 - `wrap` cards make no outside request: the Google Fonts link is gone and the card uses the system font.
 - `wrap` no longer copies a locked SQLite database to a temp folder. It reads in place, opens cleanly closed databases as immutable so no `-wal` or `-shm` files appear, and prints `skipped:` when an app has the database locked.
+- `wrap` reads `.jsonl` logs a chunk at a time instead of whole files, which roughly halves memory on a year of logs.
+- `wrap` titles a 32 to 359 day range by its length ("90-day wrapped") instead of "Month wrapped".
 - `wrap` tests no longer read real Claude Code logs: `CLAUDE_CONFIG_DIR` replaces the default folders.
 
 ## [3.1.0] - 2026-11-13

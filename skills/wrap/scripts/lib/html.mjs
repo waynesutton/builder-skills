@@ -32,9 +32,10 @@ export function renderHtml(v, themeId) {
   const totals = v.totals.map((t) => `
         <div class="total"><div class="n${t.highlight ? ' amber' : ''}">${fmt(t.value)}</div><div class="t">${esc(t.label)}</div></div>`).join('')
 
-  const h = v.grid.cellHeight
+  const many = v.grid.rows.length > 7
+  const h = many ? 9 : v.grid.cellHeight
   const rows = v.grid.rows.map((r) => `
-        <div class="row"><div class="day">${esc(r.label)}</div><div class="cells">${r.cells
+        <div class="row"${many ? ' style="margin-bottom:3px"' : ''}><div class="day">${esc(r.label)}</div><div class="cells">${r.cells
           .map((c, i) => `<i class="c c${c.b}" style="height:${h}px" title="${i}:00 · ${c.n}" data-n="${c.n}"></i>`).join('')}</div></div>`).join('')
 
   // Hour labels under cells 0, 6, 12, 18, 23 (cell width = (W - 23*4) / 24).
@@ -48,7 +49,7 @@ export function renderHtml(v, themeId) {
   const groups = v.groups.items.map((g) => `
         <div class="g"><div><div class="gn">${esc(g.name)}</div>${g.topModel ? `<div class="gm">${esc(g.topModel)}</div>` : ''}</div><div class="gt">${fmt(g.turns)} ${esc(unitFor(g.turns, unit))}</div></div>`).join('')
 
-  const footLeft = v.ide ? `via ${esc(v.ide)}` : ''
+  const footLeft = [v.ide ? `via ${esc(v.ide)}` : '', esc(v.coverageNote)].filter(Boolean).join(' · ')
   const title = `${v.title} · ${v.harness} · ${v.rangeText}`
 
   return `<!doctype html>
@@ -120,9 +121,9 @@ function renderEditorial(v, theme) {
       </li>`).join('')
   const totals = v.totals.map((t, i) => `<span><b${t.highlight ? ' class="hl"' : ''}>${fmt(t.value)}</b> ${esc(t.label.toLowerCase())}</span>`).join('')
   const n = v.grid.rows.length
-  const h = n <= 2 ? 20 : n <= 4 ? 12 : 7
+  const h = n <= 2 ? 20 : n <= 4 ? 12 : n <= 7 ? 7 : 4
   const rows = v.grid.rows.map((r) => `
-        <div class="row" style="margin-bottom:${n <= 2 ? 6 : 3}px"><div class="day">${esc(r.label)}</div><div class="cells">${r.cells
+        <div class="row" style="margin-bottom:${n <= 2 ? 6 : n <= 7 ? 3 : 2}px"><div class="day"${n > 7 ? ' style="font-size:10px;line-height:11px"' : ''}>${esc(r.label)}</div><div class="cells">${r.cells
           .map((c, i) => `<i class="c c${c.b}" style="height:${h}px" title="${i}:00 · ${c.n}" data-n="${c.n}"></i>`).join('')}</div></div>`).join('')
   const groups = v.groups.items.slice(0, 4).map((g) => `
       <div><div class="t">${esc(g.name)}</div><div class="s"><b>${fmt(g.turns)} ${esc(unitFor(g.turns, unit))}</b>${g.topModel ? `<br>${esc(g.topModel)}` : ''}</div></div>`).join('')
@@ -140,7 +141,7 @@ ${ED_CSS}:root { ${cssVars(theme)} }
 </head>
 <body>
 <main class="canvas ed" data-theme="${theme.id}" data-harness="${esc(v.harness)}" data-ide="${esc(v.ide)}" data-cells="${v.grid.cellCount}" data-active="${v.grid.activeHours}">
-  <div class="top"><span class="k">${esc(v.kicker)}</span><span class="r">${esc([v.ide ? `via ${v.ide}` : '', v.handle].filter(Boolean).join(' · '))}</span></div>
+  <div class="top"><span class="k">${esc(v.kicker)}</span><span class="r">${esc([v.coverageNote, v.ide ? `via ${v.ide}` : '', v.handle].filter(Boolean).join(' · '))}</span></div>
   <header>
     <h1 style="font-size:${fs}px">${esc(title)}</h1>
     ${top ? `<p class="sub">Top ${esc(top.kind)}: <b>#1 ${esc(top.name)}</b> <span class="m">· ${fmt(top.turns)} ${esc(unitFor(top.turns, unit))}${top.sessions ? ` across ${fmt(top.sessions)} ${esc(top.sessionWord)}` : ''}</span></p>` : ''}

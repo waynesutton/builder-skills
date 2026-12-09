@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // wrap: a "<Period> wrapped" card for AI coding sessions, from any IDE, agent or CLI.
-//   node wrap.mjs collect  [--period weekend|week|last-7-days|day|<custom>] [--since D --until D] [--source auto|claude-code|codex|gemini-cli|opencode|t3code|synara|bb|monocode|paseo|git] ...
+//   node wrap.mjs collect  [--period weekend|week|last-7-days|day|month|year|<custom>] [--since D --until D] [--source auto|claude-code|codex|gemini-cli|opencode|t3code|synara|bb|monocode|paseo|git] ...
 //   node wrap.mjs render   <wrap.json> [--formats png,md,html] [--theme obsidian|obsidian-light|editorial-light|editorial-dark|all] [--out DIR] [--name BASENAME]
 //   node wrap.mjs check    <wrap.json>
 import { readFileSync, writeFileSync, mkdirSync, unlinkSync, existsSync } from 'node:fs'
@@ -132,6 +132,8 @@ function collect(o) {
   })
   if (o.themes) wrap.groups.kind = 'themes'
   if (o['hide-projects']) wrap.privacy.showProjects = false
+  const cover = normalize(wrap).coverageNote
+  if (cover) console.error(`note: ${cover}. Older logs may be gone (Claude Code deletes session logs after 30 days unless cleanupPeriodDays is raised), or on another machine. The card says this too.`)
   const text = JSON.stringify(wrap, null, 2) + '\n'
   if (o.out) { writeFileSync(o.out, text); console.error(`wrote ${o.out} from ${used.join(', ') || 'no sources (fill it in by hand)'}: ${wrap.totals.turns} ${unit}`) }
   else process.stdout.write(text)
@@ -145,7 +147,7 @@ try {
   else if (cmd === 'collect') collect(o)
   else if (cmd === 'detect') detect()
   else {
-    console.log('usage:\n  node wrap.mjs collect [--period weekend|week|last-7-days|day|<custom>] [--since YYYY-MM-DD --until YYYY-MM-DD] [--tz Area/City]\n                        [--source auto|claude-code|codex|gemini-cli|opencode|t3code|synara|bb|monocode|paseo|git] [--repos DIR,DIR] [--harness NAME] [--ide NAME] [--handle @you] [--hide-projects] [--out wrap.json]\n  node wrap.mjs detect                       # which tools have readable data on this machine\n  node wrap.mjs check  <wrap.json>\n  node wrap.mjs render <wrap.json> [--formats png,md,html] [--theme obsidian|obsidian-light|editorial-light|editorial-dark|all] [--out DIR] [--name BASENAME]')
+    console.log('usage:\n  node wrap.mjs collect [--period weekend|day|week|last-7-days|month|last-month|year|last-year|YYYY|<custom>] [--since YYYY-MM-DD --until YYYY-MM-DD] [--tz Area/City]\n                        [--source auto|claude-code|codex|gemini-cli|opencode|t3code|synara|bb|monocode|paseo|git] [--repos DIR,DIR] [--harness NAME] [--ide NAME] [--handle @you] [--hide-projects] [--out wrap.json]\n  node wrap.mjs detect                       # which tools have readable data on this machine\n  node wrap.mjs check  <wrap.json>\n  node wrap.mjs render <wrap.json> [--formats png,md,html] [--theme obsidian|obsidian-light|editorial-light|editorial-dark|all] [--out DIR] [--name BASENAME]')
     process.exit(cmd ? 1 : 0)
   }
 } catch (e) { console.error(e.message); process.exit(1) }

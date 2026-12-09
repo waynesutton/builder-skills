@@ -137,13 +137,33 @@ claude plugin install builder-skills@waynesutton
 
 | Skill | Use when |
 | --- | --- |
-| [wrap](skills/wrap/SKILL.md) | You want a "Weekend wrapped" card of your AI coding sessions: models ranked by turns, an hourly grid, and themes instead of repo names |
+| [wrap](skills/wrap/SKILL.md) | You want a "wrapped" card of your AI coding sessions for a day, weekend, week, month, or year: models ranked by turns, an hourly grid, and themes instead of repo names |
 
 `wrap` reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code and others, or git, and renders a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Repo and folder names never go on the card.
 
 It only reads. No network calls, no uploads, no copies of your chat databases, and the card itself has no JavaScript, web fonts, or remote files. The one program it starts is a local headless Chrome for the PNG; ask for Markdown or HTML only to skip that. `wrap.json` holds counts and folder names, so delete it when you are done.
 
 ![wrap in four themes: obsidian, obsidian-light, editorial-light, editorial-dark](skills/wrap/assets/previews/preview-grid.png)
+
+Weekend is only the default. Ask your agent for any period, source, format, or look:
+
+| Ask for | What you get |
+| --- | --- |
+| "weekend wrapped" or `/wrap` | The most recent Saturday and Sunday |
+| "wrap today", "wrap yesterday" | One day |
+| "my week wrapped", "last week wrapped" | Monday to today, or last Monday to Sunday |
+| "last 7 days wrapped", "last 30 days" | That many days ending today |
+| "month wrapped", "wrap November" | This month, last month, or the month you name |
+| "year wrapped", "wrap my 2026" | January 1 to today, or the whole year you name, with one grid row per month |
+| "wrap Dec 1 to Dec 4" | Any date range |
+| "only Claude Code", "just Codex" | One tool instead of every tool found |
+| "just the PNG", "markdown only" | Any mix of PNG, Markdown, and HTML |
+| "the light one", "all four themes" | `obsidian`, `obsidian-light`, `editorial-light`, `editorial-dark` |
+| "add my handle @you" | Your X handle on the card |
+
+A year card can only count the logs still on your machine. Claude Code deletes session logs after 30 days unless you raise `cleanupPeriodDays` in its settings, and other tools prune too. When months are missing, the card says so itself, for example "Data found for Nov and Dec only".
+
+![a year wrapped card with one grid row per month](skills/wrap/assets/previews/year.png)
 
 ## Project starters
 

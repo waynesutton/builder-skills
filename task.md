@@ -17,7 +17,8 @@ Owner steps. Full commands in `MIGRATING.md`.
 
 ## In Progress
 
-- [ ] `wrap` skill added locally, not pushed. Wayne tests it, then commits and pushes.
+- [x] `wrap` skill added and pushed (4e561e4).
+- [ ] `wrap` year cards and the options guide in `SKILL.md` and the README: done locally, not committed.
 
 ## Completed
 

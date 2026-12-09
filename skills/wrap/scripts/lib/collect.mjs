@@ -42,7 +42,7 @@ export const PERIODS = {
   'last-7-days': 'the 7 days ending today',
   weekend: 'the most recent Saturday and Sunday (default)',
 }
-export const PERIOD_EXTRAS = 'yesterday · last-week · month · last-month · last-N-days · YYYY-MM-DD · YYYY-MM-DD..YYYY-MM-DD'
+export const PERIOD_EXTRAS = 'yesterday · last-week · month · last-month · year · last-year · YYYY · last-N-days · YYYY-MM-DD · YYYY-MM-DD..YYYY-MM-DD'
 
 // Resolve a period name to { start, end, label } in the user's time zone. Throws on a phrase it doesn't know,
 // so the agent can translate "since Friday" or "my last sprint" into --since/--until itself.
@@ -58,7 +58,15 @@ export function periodRange(spec, tz) {
   if (key === 'week' || key === 'this-week') return { start: addDays(today, -sinceMonday), end: today, label: 'Week' }
   if (key === 'last-week') { const mon = addDays(today, -sinceMonday - 7); return { start: mon, end: addDays(mon, 6), label: 'Week' } }
   if (key === 'last-7-days' || key === 'last7' || key === 'last-7') return { start: addDays(today, -6), end: today, label: '7-day' }
-  if (lastN) return { start: addDays(today, -(Number(lastN[1]) - 1)), end: today, label: `${lastN[1]}-day` }
+  if (lastN) return { start: addDays(today, -(Number(lastN[1]) - 1)), end: today, label: Number(lastN[1]) >= 365 ? 'Year' : `${lastN[1]}-day` }
+  // Years: 'year' is January 1 to today; 'last-year' and a bare YYYY are the whole year (up to today).
+  const yearOf = key === 'year' || key === 'this-year' || key === 'ytd' ? today.slice(0, 4)
+    : key === 'last-year' ? String(Number(today.slice(0, 4)) - 1) : /^\d{4}$/.test(key) ? key : null
+  if (yearOf) {
+    const start = `${yearOf}-01-01`, dec31 = `${yearOf}-12-31`
+    if (start > today) { const e = new Error(`${yearOf} has not started yet.`); e.code = 'WRAP_PERIOD'; throw e }
+    return { start, end: dec31 > today ? today : dec31, label: 'Year' }
+  }
   if (key === 'month' || key === 'this-month') return { start: today.slice(0, 8) + '01', end: today, label: 'Month' }
   if (key === 'last-month') {
     const first = new Date(today.slice(0, 8) + '01T12:00:00Z'); first.setUTCMonth(first.getUTCMonth() - 1)

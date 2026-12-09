@@ -68,10 +68,10 @@ Each skill folder has `SKILL.md`, `agents/openai.yaml` (Codex icon metadata), an
 - `dev/SKILL.md` house style: core principles, Convex mutations and resources, Convex Auth, React, Resend, design system, docs, communication. Meant to be edited.
 - `state-machines/SKILL.md` report only audit of implicit state machines: what counts, the eight step audit, report format, fixing one machine at a time, hand offs to sec-check rule 21
   - `references/problems.md` problem table with how to spot each and the fix, the transition helper, a before and after Convex example, a test for a move out of order
-- `wrap/SKILL.md` recap card of AI coding sessions: ask, detect, collect, clean up, render, look. Periods, themes, supported tools, what counts, privacy rules
+- `wrap/SKILL.md` recap card of AI coding sessions: ask, detect, collect, clean up, render, look. What people ask for, periods (day to year), themes, supported tools, what counts, privacy rules
   - `scripts/wrap.mjs` CLI: detect, collect, check, render. `scripts/lib/` layout math, HTML, Markdown, PNG, themes, collector, and one adapter per tool in `adapters/`
   - `scripts/test/` node tests with synthetic fixtures for every adapter
-  - `templates/` card CSS and the `wrap.json` schema. `examples/` sample inputs and rendered outputs. `assets/previews/` the four theme previews and the grid used in the README
+  - `templates/` card CSS and the `wrap.json` schema. `examples/` sample inputs and rendered outputs. `assets/previews/` the four theme previews, the grid, and the year card used in the README
 
 ### Security
 

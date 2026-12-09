@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: "Makes a Wrapped-style recap card of AI coding sessions: models ranked by turns, totals, an hourly GitHub-style grid, project themes, and an optional X handle, as a PNG, Markdown, or a static HTML page in four themes. Reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code, Synara, bb, MonoCode, Paseo, or git, and never puts repo names on the card. Use when someone says /wrap, weekend wrapped, my week wrapped, wrap my sessions, or wants a shareable recap of the models and work in a period."
+description: "Makes a Wrapped-style recap card of AI coding sessions: models ranked by turns, totals, an hourly GitHub-style grid, project themes, and an optional X handle, as a PNG, Markdown, or a static HTML page in four themes. Reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code, Synara, bb, MonoCode, Paseo, or git, and never puts repo names on the card. Covers a day, weekend, week, month, year, or any date range. Use when someone says /wrap, weekend wrapped, my week wrapped, month wrapped, year wrapped, wrap my sessions, or wants a shareable recap of the models and work in a period."
 ---
 
 # wrap
@@ -34,19 +34,47 @@ One period of coding sessions → one card. 1200×675 CSS, exported 2× to a 240
 
 Reply in a few lines: the file paths, the top model line, and anything estimated or hidden. Don't post or upload it; sharing is their call.
 
+## What people ask for
+
+Weekend is only the default. Map the request to flags; anything not said keeps its default.
+
+| They say | Run |
+| --- | --- |
+| "weekend wrapped", "/wrap" | `W collect --period weekend` |
+| "wrap today", "day wrapped" | `--period day` (or `yesterday`) |
+| "my week wrapped" | `--period week` (or `last-week`, `last-7-days`) |
+| "month wrapped", "wrap November" | `--period month`, `last-month`, or `--since 2026-11-01 --until 2026-11-30` |
+| "year wrapped", "wrap my 2026" | `--period year`, `last-year`, or `--period 2026` |
+| "since the launch", "my last sprint" | work out the dates, then `--since D --until D` |
+| "only Claude Code", "just Codex" | `--source claude-code` (comma list for several) |
+| "just the image", "markdown only" | `render --formats png` (any of `png,md,html`) |
+| "light one", "all four looks" | `render --theme obsidian-light`, `--theme all` |
+| "add my handle" | `--handle @name` |
+| "call it Sprint wrapped" | `--label Sprint` |
+
 ## Periods
 
 `--period` takes a preset or any phrase from the user; `--since YYYY-MM-DD --until YYYY-MM-DD` always wins. Dates are in `--tz` (default: the machine's zone).
 
-| `--period` | Range |
-| --- | --- |
-| `weekend` (default) | The most recent Saturday and Sunday (today's, if it's the weekend) |
-| `day` | Today |
-| `week` | This calendar week, Monday to today |
-| `last-7-days` | The 7 days ending today |
-| anything else the user names | `yesterday`, `last-week`, `month`, `last-month`, `last-3-days`, `2026-12-01`, `2026-12-01..2026-12-04`. For a phrase none of these cover, work out the dates yourself and pass `--since/--until`. |
+| `--period` | Range | Card title | Grid rows |
+| --- | --- | --- | --- |
+| `weekend` (default) | The most recent Saturday and Sunday (today's, if it's the weekend) | Weekend wrapped | one per day |
+| `day`, `yesterday`, `2026-12-01` | One day | Day wrapped | one |
+| `week`, `last-week` | Monday to today, or last Monday to Sunday | Week wrapped | one per day |
+| `last-7-days`, `last-N-days` | The N days ending today | N-day wrapped | per day up to 7, then weekdays |
+| `month`, `last-month` | The 1st to today, or all of last month | Month wrapped | weekdays |
+| `year` | January 1 to today | Year wrapped | one per month |
+| `last-year`, `2025` | That whole year (up to today for this year) | Year wrapped | one per month |
+| `2026-12-01..2026-12-04` | Any range | from its length | by length |
 
-The card title follows the period: "Weekend wrapped", "Week wrapped", "Day wrapped"…. Set `period.label` in `wrap.json` to change the word. More than 7 days fold into weekday rows.
+For a phrase none of these cover, work out the dates yourself and pass `--since/--until`. Set `period.label` in `wrap.json` (or `--label`) to change the title word. More than 7 days fold into weekday rows; more than 62 days fold into month rows.
+
+### Year and other long periods
+
+- A year card is only as complete as the logs still on this machine. Claude Code deletes session logs after 30 days unless `cleanupPeriodDays` is raised in its settings; other tools prune or archive too, and nothing from another computer or a cloud-only tool is counted.
+- When months in the range have no data, `collect` prints a `note:` and the card says so itself ("Data found for Nov and Dec only", or "No data for Feb"). Leave it on. Tell the user which months are missing and why before they share the card. `period.coverageNote` in `wrap.json` takes a string to reword it; set it to `false` only when the user confirms they did no work in those months.
+- Never fill missing months with guesses. If the user wants them covered, use git for those months (`--source git`, which counts commits) and say the card mixes units, or make the card for the months that have data.
+- Long ranges make double counting more likely (below). Check the `sources with data` line and pick sources when two overlap.
 
 ## Themes
 
@@ -133,10 +161,11 @@ Obsidian: background `#121110`, text `#f5f2eb`, muted `#8c857b`, amber scale `#5
 
 ## Files
 
-`scripts/wrap.mjs` CLI · `scripts/lib/model.mjs` validate + layout math · `html.mjs` · `md.mjs` · `png.mjs` · `themes.mjs` · `collect.mjs` + `adapters/` (claude-code, codex, gemini-cli, opencode, t3code, synara, bb, monocode, paseo, git; `sqlite.mjs` is the shared reader) · `templates/wrap.css`, `editorial.css`, `wrap.schema.json` · `examples/` · `assets/previews/` · tests: `node --test scripts/test/wrap.test.mjs scripts/test/adapters.test.mjs`.
+`scripts/wrap.mjs` CLI · `scripts/lib/model.mjs` validate + layout math · `html.mjs` · `md.mjs` · `png.mjs` · `themes.mjs` · `collect.mjs` + `adapters/` (claude-code, codex, gemini-cli, opencode, t3code, synara, bb, monocode, paseo, git; `sqlite.mjs` is the shared reader) · `templates/wrap.css`, `editorial.css`, `wrap.schema.json` · `examples/` (weekend, git week, and `synthetic-year.json`) · `assets/previews/` · tests: `node --test scripts/test/wrap.test.mjs scripts/test/adapters.test.mjs`.
 
 ## Known limits
 
+- A year card depends on how far back local logs go; see "Year and other long periods".
 - Claude Code, Codex and opencode have been run on real logs on one Mac (Dec 2026). The other adapters were written from public docs and source and tested on synthetic fixtures only, so check totals against what you remember.
 - Codex changed its log format in late 2026 (no `user_message` events). The reader counts `turn_context` records instead; if Codex changes again, Codex turns read as 0 while tool calls still show.
 - The `sqlite3` CLI fallback (used when Node is older than 22.5) is implemented but has not been run on the machine this was built on.
