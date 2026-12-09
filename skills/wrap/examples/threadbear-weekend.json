@@ -1,0 +1,31 @@
+{
+  "$schema": "../templates/wrap.schema.json",
+  "version": 1,
+  "period": { "label": "Weekend", "start": "2026-12-05", "end": "2026-12-06", "timezone": "America/Los_Angeles" },
+  "harness": "Threadbear",
+  "handle": "@waynesutton",
+  "unit": "turns",
+  "totals": { "turns": 389, "sessions": 59, "sessionsLabel": "Threads", "toolCalls": 8769 },
+  "models": [
+    { "name": "Gemini 4 Neon", "turns": 136, "sessions": 22 },
+    { "name": "Claude Opus 5.5", "turns": 125 },
+    { "name": "GPT-6.2 Astra", "turns": 104 },
+    { "name": "Claude Fable 5.2", "turns": 23 },
+    { "name": "HY4 Flash", "turns": 1 }
+  ],
+  "days": [
+    { "date": "2026-12-05", "label": "SAT", "hours": [11, 13, 10, 8, 0, 0, 1, 0, 0, 1, 14, 8, 15, 2, 0, 9, 12, 14, 11, 1, 17, 16, 15, 19] },
+    { "date": "2026-12-06", "label": "SUN", "hours": [18, 18, 20, 18, 6, 1, 1, 1, 1, 1, 21, 15, 12, 0, 0, 11, 3, 11, 13, 10, 5, 6, 0, 0] }
+  ],
+  "grid": { "buckets": [1, 6, 14] },
+  "groups": {
+    "kind": "themes",
+    "items": [
+      { "name": "Cloud runners", "turns": 138, "topModel": "Gemini 4 Neon & GPT-6.2 Astra" },
+      { "name": "Workspace & UX", "turns": 133, "topModel": "Claude Opus 5.5" },
+      { "name": "Bots", "turns": 77, "topModel": "Claude Opus 5.5" },
+      { "name": "Build / Break", "turns": 41, "topModel": "Gemini 4 Neon" }
+    ]
+  },
+  "privacy": { "showProjects": false }
+}

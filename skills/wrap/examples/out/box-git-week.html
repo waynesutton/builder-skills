@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<meta name="color-scheme" content="dark">
+<title>Week wrapped · Grok Bot box · NOV 30 – DEC 6, 2026</title>
+<style>
+/* wrap: obsidian & amber. 1200x675 CSS canvas, exported at 2x. Flat: no gradients. */
+/* System fonts only: the card makes no outside request. */
+:root {
+  --bg: #121110; --text: #f5f2eb; --muted: #8c857b;
+  --a1: #5c3d0e; --a2: #d97706; --a3: #fbbf24;
+  --accent-text: var(--a3); --c0-line: #3d2b10;
+  --bar1: #fbbf24; --bar2: #d97706; --bar3: #f5f2eb; --bar4: #5c3d0e; --bar5: #8c857b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { overflow: hidden; }
+.canvas {
+  width: 1200px; height: 675px; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+  padding: 44px 54px 30px; display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+.main { flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 64px; min-height: 0; }
+.col { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+.label { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); }
+h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 7px; }
+.lede { font-size: 16px; color: var(--muted); margin-top: 14px; }
+.lede b { color: var(--accent-text); font-weight: 700; }
+.amber { color: var(--accent-text); }
+/* bars */
+.chart .label { margin-bottom: 20px; }
+.bars { display: flex; gap: 16px; align-items: flex-end; }
+.bar { flex: 0 0 calc((100% - 64px) / 5); min-width: 0; display: flex; flex-direction: column; }
+.pct { font-size: 24px; font-weight: 700; line-height: 1; }
+.cnt { font-size: 13px; color: var(--muted); margin: 5px 0 10px; }
+.fill { border-radius: 4px; width: 100%; }
+.rank { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+.bar.first .rank, .bar.first .pct { color: var(--accent-text); }
+.mname { font-size: 13px; font-weight: 700; line-height: 1.4; margin-top: 5px; min-height: 36px; }
+/* totals */
+.totals { display: grid; grid-template-columns: 1fr 1fr 0.9fr; }
+.total .n { font-size: 24px; font-weight: 700; line-height: 1; }
+.total .t { font-size: 13px; color: var(--muted); margin-top: 7px; }
+/* grid */
+.grid .label { margin-bottom: 16px; }
+.row { display: flex; align-items: center; margin-bottom: 6px; }
+.row .day { width: 48px; flex: none; font-size: 13px; font-weight: 700; color: var(--muted); }
+.cells { flex: 1; display: grid; grid-template-columns: repeat(24, 1fr); column-gap: 4px; }
+.c { border-radius: 3px; }
+.c0 { background: var(--bg); box-shadow: inset 0 0 0 1px var(--c0-line); }
+.c1 { background: var(--a1); } .c2 { background: var(--a2); } .c3 { background: var(--a3); }
+.hours { position: relative; margin-left: 48px; height: 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.hours span { position: absolute; top: 0; white-space: nowrap; }
+/* groups */
+.groups .label { margin-bottom: 16px; }
+.g { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.g:last-child { margin-bottom: 0; }
+.g .gn { font-size: 16px; font-weight: 700; }
+.g .gm { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.g .gt { font-size: 16px; font-weight: 700; color: var(--accent-text); white-space: nowrap; padding-left: 16px; }
+/* footer */
+.footer { height: 22px; margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 13px; font-weight: 700; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="canvas" data-theme="obsidian" data-harness="Grok Bot box" data-ide="git log fallback" data-cells="168" data-active="5">
+  <div class="main">
+    <section class="col">
+      <header>
+        <div class="kicker">GROK BOT BOX · NOV 30 – DEC 6, 2026</div>
+        <h1>Week wrapped</h1>
+        <p class="lede">Top theme: <b>#1 Bot work</b> · 8 commits</p>
+      </header>
+      <div class="chart">
+        <div class="label">Theme ranking · share of 11 commits</div>
+        <div class="bars">
+        <div class="bar first">
+          <div class="pct">73%</div>
+          <div class="cnt">8</div>
+          <div class="fill" style="height:230px;background:var(--bar1)"></div>
+          <div class="rank">#1</div>
+          <div class="mname">Bot<br>work</div>
+        </div>
+        <div class="bar">
+          <div class="pct">27%</div>
+          <div class="cnt">3</div>
+          <div class="fill" style="height:86px;background:var(--bar2)"></div>
+          <div class="rank">#2</div>
+          <div class="mname">Starter<br>apps</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="col">
+      <div class="totals">
+        <div class="total"><div class="n amber">11</div><div class="t">Commits</div></div>
+        <div class="total"><div class="n">5</div><div class="t">Repos</div></div>
+      </div>
+      <div class="grid">
+        <div class="label">168 hour GitHub style grid · 5h active</div>
+        <div class="row"><div class="day">MON</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row"><div class="day">TUE</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row"><div class="day">WED</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row"><div class="day">THU</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c2" style="height:15px" title="22:00 · 2" data-n="2"></i><i class="c c3" style="height:15px" title="23:00 · 5" data-n="5"></i></div></div>
+        <div class="row"><div class="day">FRI</div><div class="cells"><i class="c c1" style="height:15px" title="0:00 · 1" data-n="1"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c2" style="height:15px" title="10:00 · 2" data-n="2"></i><i class="c c1" style="height:15px" title="11:00 · 1" data-n="1"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row"><div class="day">SAT</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="row"><div class="day">SUN</div><div class="cells"><i class="c c0" style="height:15px" title="0:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="1:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="2:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="3:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="4:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="5:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="6:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="7:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="8:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="9:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="10:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="11:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="12:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="13:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="14:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="15:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="16:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="17:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="18:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="19:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="20:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="21:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="22:00 · 0" data-n="0"></i><i class="c c0" style="height:15px" title="23:00 · 0" data-n="0"></i></div></div>
+        <div class="hours"><span style="left:calc((100% - 92px) / 24 * 0 + 0px);">12a</span><span style="left:calc((100% - 92px) / 24 * 6 + 24px + (100% - 92px) / 48);transform:translateX(-50%)">6a</span><span style="left:calc((100% - 92px) / 24 * 12 + 48px + (100% - 92px) / 48);transform:translateX(-50%)">12p</span><span style="left:calc((100% - 92px) / 24 * 18 + 72px + (100% - 92px) / 48);transform:translateX(-50%)">6p</span><span style="right:0">11p</span></div>
+      </div>
+      <div class="groups">
+        <div class="label">Busiest days &amp; peak hour</div>
+        <div class="g"><div><div class="gn">Thu, Dec 3</div><div class="gm">Peak hour 11p</div></div><div class="gt">7 commits</div></div>
+        <div class="g"><div><div class="gn">Fri, Dec 4</div><div class="gm">Peak hour 10a</div></div><div class="gt">4 commits</div></div>
+      </div>
+    </section>
+  </div>
+  <footer class="footer"><span>via git log fallback</span><span>@waynesutton</span></footer>
+</main>
+</body>
+</html>

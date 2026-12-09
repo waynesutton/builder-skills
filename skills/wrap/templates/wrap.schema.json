@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wrap.schema.json",
+  "title": "wrap.json \u2014 one period of AI coding sessions, from any IDE, agent or CLI",
+  "type": "object",
+  "required": [
+    "period",
+    "harness",
+    "days"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "start"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Title word: \"Weekend\" -> \"Weekend wrapped\". Default from the number of days."
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA zone the hourly grid uses, e.g. America/Los_Angeles"
+        },
+        "display": {
+          "type": "string",
+          "description": "Override the kicker date text, e.g. \"DEC 5 & 6, 2026\""
+        }
+      }
+    },
+    "harness": {
+      "type": "string",
+      "description": "Agent or harness: Claude Code, Codex, Cursor, Grok Bot, Threadbear, Windsurf, Gemini CLI..."
+    },
+    "ide": {
+      "type": "string",
+      "description": "Optional IDE/ADE shown in the footer as \"via <ide>\""
+    },
+    "handle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional X handle for the footer. null or omit to leave it off."
+    },
+    "unit": {
+      "type": "string",
+      "default": "turns",
+      "description": "What is counted: turns (one user prompt + reply), or commits for the git fallback"
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "turns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "turnsLabel": {
+          "type": "string"
+        },
+        "sessions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sessionsLabel": {
+          "type": "string",
+          "description": "Threads, Sessions, Chats, Repos..."
+        },
+        "toolCalls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "toolCallsLabel": {
+          "type": "string"
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "description": "Every model used, any order; ranked by turns. Top 5 get bars.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "turns"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "turns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sessions": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One row per day. More than 7 days fold into weekday rows.",
+      "items": {
+        "type": "object",
+        "required": [
+          "hours"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "label": {
+            "type": "string",
+            "description": "Row label, default the weekday (SAT)"
+          },
+          "hours": {
+            "type": "array",
+            "minItems": 24,
+            "maxItems": 24,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Turns per hour, midnight through 11 pm local"
+          }
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "properties": {
+        "buckets": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          },
+          "description": "Lower bounds of the 3 fill colors. Default [1,6,14] when the busiest hour is 14-60, else scaled to the data."
+        },
+        "heading": {
+          "type": "string"
+        }
+      }
+    },
+    "groups": {
+      "type": "object",
+      "description": "Projects or themes, top 4 shown with their top model.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "themes",
+            "projects"
+          ]
+        },
+        "heading": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "turns"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "alias": {
+                "type": "string",
+                "description": "Shown instead of name (privacy rename)"
+              },
+              "hide": {
+                "type": "boolean",
+                "description": "Leave this item out of every output"
+              },
+              "turns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "topModel": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "showProjects": {
+          "type": "boolean",
+          "default": true,
+          "description": "false hides all groups of kind projects"
+        }
+      }
+    },
+    "theme": {
+      "enum": [
+        "obsidian",
+        "obsidian-light",
+        "editorial-light",
+        "editorial-dark"
+      ],
+      "default": "obsidian",
+      "description": "Visual theme. The --theme flag overrides it."
+    }
+  }
+}

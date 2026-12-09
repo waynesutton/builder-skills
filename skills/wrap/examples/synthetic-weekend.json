@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "period": {
+    "label": "Weekend",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "timezone": "America/Los_Angeles"
+  },
+  "harness": "Claude Code + Codex",
+  "ide": "SYNTHETIC demo data",
+  "handle": "@example",
+  "unit": "turns",
+  "totals": {
+    "turns": 54,
+    "sessions": 9,
+    "sessionsLabel": "Sessions",
+    "toolCalls": 121
+  },
+  "models": [
+    {
+      "name": "Claude Sonnet 4.5",
+      "turns": 21,
+      "sessions": 3
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "turns": 18,
+      "sessions": 3
+    },
+    {
+      "name": "GPT-5.1 Codex",
+      "turns": 15,
+      "sessions": 3
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-05",
+      "label": "SAT",
+      "hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        3,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "label": "SUN",
+      "hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        3,
+        3,
+        1,
+        0,
+        3,
+        8,
+        8,
+        5,
+        0
+      ]
+    }
+  ],
+  "groups": {
+    "kind": "themes",
+    "items": [
+      {
+        "name": "Marketing site",
+        "turns": 28,
+        "topModel": "Claude Sonnet 4.5"
+      },
+      {
+        "name": "Product demo",
+        "turns": 26,
+        "topModel": "GPT-5.1 Codex"
+      }
+    ]
+  },
+  "privacy": {
+    "showProjects": false
+  }
+}

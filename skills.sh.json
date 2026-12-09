@@ -54,6 +54,13 @@
         "convex-security-check",
         "convex-security-audit"
       ]
+    },
+    {
+      "title": "Sharing",
+      "description": "Recaps you can post.",
+      "skills": [
+        "wrap"
+      ]
     }
   ]
 }

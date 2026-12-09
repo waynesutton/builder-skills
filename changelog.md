@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-07
+
+### Added
+
+- `wrap` skill: a Wrapped-style recap card of AI coding sessions (models ranked by turns, totals, an hourly grid, themes, optional X handle) as a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Reads Claude Code, Codex, opencode, Gemini CLI, T3 Code, Synara, bb, MonoCode, Paseo, or git. New Sharing group.
+- The npm package now ships each skill's `templates/` and `examples/*.json`, which `wrap` needs to render.
+
+### Fixed
+
+- `wrap` never puts repo or folder names on the card. Project items show only with an alias, or when `privacy.showProjects` is set to true on purpose; otherwise the slot shows busiest days. Examples use themes.
+- `wrap` reads the late 2026 Codex log format (one `turn_context` per turn, no `user_message`), which read as 0 turns before.
+- `wrap` no longer counts Claude Code slash commands, their output, or compaction summaries as turns.
+- `wrap` names only sources with turns in the period, counts the warning line inside the period, prints Chrome's error when the PNG fails, and writes "1 turn".
+- `wrap` cards make no outside request: the Google Fonts link is gone and the card uses the system font.
+- `wrap` no longer copies a locked SQLite database to a temp folder. It reads in place, opens cleanly closed databases as immutable so no `-wal` or `-shm` files appear, and prints `skipped:` when an app has the database locked.
+- `wrap` tests no longer read real Claude Code logs: `CLAUDE_CONFIG_DIR` replaces the default folders.
+
 ## [3.1.0] - 2026-11-13
 
 ### Added

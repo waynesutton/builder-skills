@@ -6,7 +6,7 @@
 
 Workflow, building, and writing skills for builders shipping Convex apps. By [Wayne Sutton](https://waynesutton.ai).
 
-Eleven skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, and write like you. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
+Twelve skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, write like you, and post a recap of your week. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
 
 ```bash
 npx builder-skills
@@ -133,6 +133,18 @@ claude plugin install builder-skills@waynesutton
 | --- | --- |
 | [write](skills/write/SKILL.md) | Drafting or proofing posts, docs, READMEs, emails, and commit messages |
 
+### Sharing
+
+| Skill | Use when |
+| --- | --- |
+| [wrap](skills/wrap/SKILL.md) | You want a "Weekend wrapped" card of your AI coding sessions: models ranked by turns, an hourly grid, and themes instead of repo names |
+
+`wrap` reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code and others, or git, and renders a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Repo and folder names never go on the card.
+
+It only reads. No network calls, no uploads, no copies of your chat databases, and the card itself has no JavaScript, web fonts, or remote files. The one program it starts is a local headless Chrome for the PNG; ask for Markdown or HTML only to skip that. `wrap.json` holds counts and folder names, so delete it when you are done.
+
+![wrap in four themes: obsidian, obsidian-light, editorial-light, editorial-dark](skills/wrap/assets/previews/preview-grid.png)
+
 ## Project starters
 
 `npx builder-skills init` (or `y` at the last picker prompt) adds these to your project root. Nothing that exists is overwritten.
@@ -214,7 +226,7 @@ listRetired();                    // [{ name, stub, replacement }]
 ## Repo layout
 
 ```
-skills/              the 11 skills, 12 retired stubs, manifest.json
+skills/              the 12 skills, 12 retired stubs, manifest.json
 templates/           starters copied by init
 bin/cli.js           the CLI
 index.js             programmatic API

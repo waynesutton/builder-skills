@@ -177,6 +177,7 @@ function startCommand(projectDir) {
     ["Auditing status fields, skipped steps, or double run moves", "state-machines"],
     ["Before deploy, a public repo, or after AI generated code", "sec-check"],
     ["Posts, docs, READMEs, emails, commit messages", "write"],
+    ["A shareable recap card of your AI coding sessions", "wrap"],
   ];
   console.log(`builder-skills router (${pkg.version})
 
