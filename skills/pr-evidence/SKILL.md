@@ -7,8 +7,6 @@ description: "Makes picture proof for a GitHub issue or pull request: a before a
 
 A reviewer believes a picture faster than a paragraph. This skill takes stills of a local page, joins them into one labelled image, and drafts the comment that goes with it. You post nothing until the user says to.
 
-![A before and after board: the old page dimmed on the left, an arrow, the fixed page outlined on the right](assets/example-before-after.png)
-
 `scripts/` sits beside this file. Run the scripts with `bash`.
 
 ## Quick use
