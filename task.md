@@ -21,6 +21,8 @@ Owner steps. Full commands in `MIGRATING.md`.
 
 ## Completed
 
+- [x] 2026-12-21 README reorganized: skills tables first, then install, Convex setup, and a Skill details section. Dropped the wrap year card and the dark pr-evidence board from the README (files kept). Files: README.md, changelog.md, files.md. Verified: `npm run check` 0 errors; every `skills/` link and image path in the README resolves.
+
 - [x] 2026-12-21 New `lapis-sec-check` skill (14 active), from `lapis-sec-check.md`. Security group. Files: `skills/lapis-sec-check/` (SKILL.md, agents/openai.yaml, assets copied from sec-check), `skills/manifest.json`, `.claude-plugin/plugin.json`, `marketplace.json`, `skills.sh.json`, `bin/cli.js`, `.codex/skills/lapis-sec-check`, README, AGENTS.md, GEMINI.md, docs.md, files.md, changelog.md. Not yet in a version; ships in the next publish. Verified: `npm run check` 0 errors; `node bin/cli.js list` shows 14; `add lapis-sec-check` into a scratch folder installs the folder.
 
 - [x] 2026-12-09 Published `@waynesutton/builder-skills` 3.3.0 (ships `wrap` and `pr-evidence`; 3.2.0 was never published). npm staged it; owner approved on npmjs.com. Verified: `npm view` latest is 3.3.0 with `bin` intact; `npx @waynesutton/builder-skills@3.3.0 add pr-evidence` in a scratch dir installs the skill and its tests pass 83 of 83; `npx builder-skills add pr-evidence` works with an empty npm cache and fails with a cache that holds 3.1.0.

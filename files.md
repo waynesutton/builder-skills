@@ -71,11 +71,11 @@ Each skill folder has `SKILL.md`, `agents/openai.yaml` (Codex icon metadata), an
 - `pr-evidence/SKILL.md` picture proof for an issue or PR: claim, capture, compose, look once, report, draft, wait for the go ahead. What the scripts refuse
   - `scripts/capture.sh` one still of a localhost or file page through headless Chrome with a temporary profile and no route off the machine. `--size`, `--theme`, `--wait`
   - `scripts/compose.sh` joins two to four stills: plain labelled tiles (ImageMagick or ffmpeg) or the `--style arrows` board drawn by Chrome, light or `--theme dark`. Writes a small copy too
-  - `scripts/test.sh` 83 checks for both scripts and the skill's rules. `assets/fixture-*.png` test pictures, `assets/example-before-after.png` and `example-before-after-dark.png` the README pictures
+  - `scripts/test.sh` 83 checks for both scripts and the skill's rules. `assets/fixture-*.png` test pictures, `assets/example-before-after.png` the README picture, `example-before-after-dark.png` the dark example
 - `wrap/SKILL.md` recap card of AI coding sessions: ask, detect, collect, clean up, render, look. What people ask for, periods (day to year), themes, supported tools, what counts, privacy rules
   - `scripts/wrap.mjs` CLI: detect, collect, check, render. `scripts/lib/` layout math, HTML, Markdown, PNG, themes, collector, and one adapter per tool in `adapters/`
   - `scripts/test/` node tests with synthetic fixtures for every adapter
-  - `templates/` card CSS and the `wrap.json` schema. `examples/` sample inputs and rendered outputs. `assets/previews/` the four theme previews, the grid, and the year card used in the README
+  - `templates/` card CSS and the `wrap.json` schema. `examples/` sample inputs and rendered outputs. `assets/previews/` the four theme previews, the grid (used in the README), and the year card
 
 ### Security
 

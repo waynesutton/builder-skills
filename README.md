@@ -4,38 +4,56 @@
 [![npm](https://img.shields.io/npm/v/@waynesutton/builder-skills)](https://www.npmjs.com/package/@waynesutton/builder-skills)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Workflow, building, and writing skills for builders shipping Convex apps. By [Wayne Sutton](https://waynesutton.ai).
+Workflow, coding, security, and writing skills for builders shipping Convex apps. By [Wayne Sutton](https://waynesutton.ai).
 
-Fourteen skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, write like you, post a recap of your week, and show a fix with a before and after picture. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
+Fourteen skills that teach a coding agent how to run a project: plan before code, keep `task.md`, `changelog.md`, and `files.md` true to git, block git commands that destroy work, check security before you ship, write in your voice, and show what you built. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
 
 ```bash
 npx builder-skills
 ```
 
-## Set up Convex first
+## Skills
 
-Convex knowledge (functions, schema, auth, crons, migrations, components) now comes from the official Convex skills and plugins. Use those for Convex APIs. Use builder-skills for everything around them.
+### Workflow
 
-The fastest way in is to tell your agent:
+| Skill | Use when |
+| --- | --- |
+| [workflow](skills/workflow/SKILL.md) | Multi step work. Triage, PRD, `task.md`, docs sync, lessons loop |
+| [create-prd](skills/create-prd/SKILL.md) | Before a multi file feature, a schema change, or a hard bug |
+| [update-project-docs](skills/update-project-docs/SKILL.md) | A change landed. `/update` syncs the three docs from git and prints the commit message |
+| [git-safety](skills/git-safety/SKILL.md) | Any git command that could discard work |
+| [avoid-feature-creep](skills/avoid-feature-creep/SKILL.md) | Scope is drifting past the request |
+| [what-i-need-from-you](skills/what-i-need-from-you/SKILL.md) | Every turn. Ends with the exact asks, logged by id in `prds/` |
 
-```
-Read https://www.convex.dev/agent-setup.md and follow it.
-```
+### Coding
 
-That installs the Convex AI files (`convex/_generated/ai/guidelines.md` and `.agents/skills`) and the Convex plugin for each coding agent on your machine. To do it by hand:
+| Skill | Use when |
+| --- | --- |
+| [think-first](skills/think-first/SKILL.md) | A bug, a fix that did not work, or a vague request. Root cause first |
+| [dev](skills/dev/SKILL.md) | Writing app code in my house style: React, Convex, Convex Auth, Resend. Edit it to make it yours |
+| [state-machines](skills/state-machines/SKILL.md) | Auditing status fields and flows. Reports every state, every move, who can make it, and what is wrong |
 
-```bash
-npx convex ai-files install                         # in a Convex project
-npx skills add convex/agent-skills                  # official Convex skills, any agent
+### Security
 
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install convex@claude-plugins-official --scope user
+| Skill | Use when |
+| --- | --- |
+| [sec-check](skills/sec-check/SKILL.md) | Before a deploy, before a repo goes public, after AI generated code, or to verify a fix |
+| [lapis-sec-check](skills/lapis-sec-check/SKILL.md) | Building or changing a Lapis device app, adding a companion page or background service, verifying a fix, or preparing a release |
 
-codex plugin marketplace add convex/convex-codex-plugin
-codex plugin add convex@convex-codex-plugin
-```
+### Writing
 
-For Cursor, see [convex/convex-agent-plugins](https://github.com/convex/convex-agent-plugins). The full list of official skills is at [docs.convex.dev/ai/agent-skills](https://docs.convex.dev/ai/agent-skills).
+| Skill | Use when |
+| --- | --- |
+| [write](skills/write/SKILL.md) | Drafting or proofing posts, docs, READMEs, emails, and commit messages |
+
+### Sharing
+
+| Skill | Use when |
+| --- | --- |
+| [pr-evidence](skills/pr-evidence/SKILL.md) | An issue or PR needs a picture: before and after, mockup beside the build, or steps in order. Drafts the comment, never posts on its own |
+| [wrap](skills/wrap/SKILL.md) | You want a "wrapped" card of your AI coding sessions for a day, weekend, week, month, or year: models ranked by turns, an hourly grid, and themes instead of repo names |
+
+Each skill name links to its `SKILL.md`. Details for `sec-check`, `lapis-sec-check`, `wrap`, and `pr-evidence` are in [Skill details](#skill-details).
 
 ## Install
 
@@ -98,54 +116,48 @@ claude plugin install builder-skills@waynesutton
 
 </details>
 
-## Skills
+## Set up Convex first
 
-### Workflow
+Convex knowledge (functions, schema, auth, crons, migrations, components) now comes from the official Convex skills and plugins. Use those for Convex APIs. Use builder-skills for everything around them.
 
-| Skill | Use when |
-| --- | --- |
-| [workflow](skills/workflow/SKILL.md) | Multi step work. Triage, PRD, `task.md`, docs sync, lessons loop |
-| [create-prd](skills/create-prd/SKILL.md) | Before a multi file feature, a schema change, or a hard bug |
-| [update-project-docs](skills/update-project-docs/SKILL.md) | A change landed. `/update` syncs the three docs from git and prints the commit message |
-| [git-safety](skills/git-safety/SKILL.md) | Any git command that could discard work |
-| [avoid-feature-creep](skills/avoid-feature-creep/SKILL.md) | Scope is drifting past the request |
-| [what-i-need-from-you](skills/what-i-need-from-you/SKILL.md) | Every turn. Ends with the exact asks, logged by id in `prds/` |
+The fastest way in is to tell your agent:
 
-### Coding
+```
+Read https://www.convex.dev/agent-setup.md and follow it.
+```
 
-| Skill | Use when |
-| --- | --- |
-| [think-first](skills/think-first/SKILL.md) | A bug, a fix that did not work, or a vague request. Root cause first |
-| [dev](skills/dev/SKILL.md) | Writing app code in my house style: React, Convex, Convex Auth, Resend. Edit it to make it yours |
-| [state-machines](skills/state-machines/SKILL.md) | Auditing status fields and flows. Reports every state, every move, who can make it, and what is wrong |
+That installs the Convex AI files (`convex/_generated/ai/guidelines.md` and `.agents/skills`) and the Convex plugin for each coding agent on your machine. To do it by hand:
 
-### Security
+```bash
+npx convex ai-files install                         # in a Convex project
+npx skills add convex/agent-skills                  # official Convex skills, any agent
 
-| Skill | Use when |
-| --- | --- |
-| [sec-check](skills/sec-check/SKILL.md) | Before a deploy, before a repo goes public, after AI generated code, or to verify a fix |
-| [lapis-sec-check](skills/lapis-sec-check/SKILL.md) | Building or changing a Lapis device app, adding a companion page or background service, verifying a fix, or preparing a release |
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install convex@claude-plugins-official --scope user
+
+codex plugin marketplace add convex/convex-codex-plugin
+codex plugin add convex@convex-codex-plugin
+```
+
+For Cursor, see [convex/convex-agent-plugins](https://github.com/convex/convex-agent-plugins). The full list of official skills is at [docs.convex.dev/ai/agent-skills](https://docs.convex.dev/ai/agent-skills).
+
+## Skill details
+
+Most skills are a single `SKILL.md`. These four ship scripts or need more than a table row.
+
+### sec-check
 
 `sec-check` ships a secret scanner and a per function ledger in `scripts/`, then makes the agent prove an attacker path before it calls anything a finding. It covers leaked keys, client prefixed secrets, public functions with no auth, identity taken from args, paid AI spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, and CI deploy keys. Every rule comes from a mistake that shipped.
 
-`lapis-sec-check` reviews what a device app does to the device, not just the screen that asks. It maps each sensitive action from trigger to effect, then checks hardware access, focused input and fresh consent, background services, the local companion page, secret handling, offline recovery, install and uninstall, and release contents. Tests run against fake devices and a practice mode, never a live action. It ends with one call: Hold, Needs verification, or Ready for reviewed scope. It uses `sec-check` for the general checks when both are installed.
+### lapis-sec-check
+
+`lapis-sec-check` reviews what a device app does to the device itself. It maps each sensitive action from trigger to effect, then checks hardware access, focused input and fresh consent, background services, the local companion page, secret handling, offline recovery, install and uninstall, and release contents. Tests run against fake devices and a practice mode, never a live action. It ends with one call: Hold, Needs verification, or Ready for reviewed scope. It uses `sec-check` for the general checks when both are installed.
 
 ```bash
 npx builder-skills add lapis-sec-check sec-check
 ```
 
-### Writing
-
-| Skill | Use when |
-| --- | --- |
-| [write](skills/write/SKILL.md) | Drafting or proofing posts, docs, READMEs, emails, and commit messages |
-
-### Sharing
-
-| Skill | Use when |
-| --- | --- |
-| [pr-evidence](skills/pr-evidence/SKILL.md) | An issue or PR needs a picture: before and after, mockup beside the build, or steps in order. Drafts the comment, never posts on its own |
-| [wrap](skills/wrap/SKILL.md) | You want a "wrapped" card of your AI coding sessions for a day, weekend, week, month, or year: models ranked by turns, an hourly grid, and themes instead of repo names |
+### wrap
 
 `wrap` reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code and others, or git, and renders a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Repo and folder names never go on the card.
 
@@ -171,17 +183,11 @@ Weekend is only the default. Ask your agent for any period, source, format, or l
 
 A year card can only count the logs still on your machine. Claude Code deletes session logs after 30 days unless you raise `cleanupPeriodDays` in its settings, and other tools prune too. When months are missing, the card says so itself, for example "Data found for Nov and Dec only".
 
-![a year wrapped card with one grid row per month](skills/wrap/assets/previews/year.png)
-
 ### pr-evidence
 
 A reviewer believes a picture faster than a paragraph. `pr-evidence` takes stills of a page running on your machine, joins them into one labelled image, writes a short report, and drafts the issue or PR comment. It posts nothing until you say so.
 
 ![A before and after board made by pr-evidence: the old page dimmed on the left, an arrow, the fixed page outlined on the right](skills/pr-evidence/assets/example-before-after.png)
-
-The same board with `--theme dark`:
-
-![The same before and after board on a dark ground](skills/pr-evidence/assets/example-before-after-dark.png)
 
 Install it, start your dev server, then ask your agent in plain words:
 
