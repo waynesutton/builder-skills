@@ -28,6 +28,7 @@
     "./skills/dev",
     "./skills/state-machines",
     "./skills/sec-check",
+    "./skills/lapis-sec-check",
     "./skills/write",
     "./skills/wrap",
     "./skills/pr-evidence",

@@ -21,7 +21,7 @@ Where everything in this repo is documented.
 
 ## Skills
 
-Thirteen active skills. Each is `skills/<name>/SKILL.md`. Some have `references/` loaded on demand. The list lives in [skills/manifest.json](skills/manifest.json).
+Fourteen active skills. Each is `skills/<name>/SKILL.md`. Some have `references/` loaded on demand. The list lives in [skills/manifest.json](skills/manifest.json).
 
 | Skill | Group | Use when | References |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ Thirteen active skills. Each is `skills/<name>/SKILL.md`. Some have `references/
 | [dev](skills/dev/SKILL.md) | Coding | App code in the house style | |
 | [state-machines](skills/state-machines/SKILL.md) | Coding | Auditing status fields and flows | problems |
 | [sec-check](skills/sec-check/SKILL.md) | Security | Before deploy or a public repo | rules, audit, patterns, probe (+ scripts) |
+| [lapis-sec-check](skills/lapis-sec-check/SKILL.md) | Security | Building, changing, or releasing a Lapis device app | none |
 | [write](skills/write/SKILL.md) | Writing | Prose of any kind | formats, watchlist |
 | [pr-evidence](skills/pr-evidence/SKILL.md) | Sharing | An issue or PR needs a before and after picture | (scripts) |
 | [wrap](skills/wrap/SKILL.md) | Sharing | A recap card of your AI coding sessions | (scripts, templates, examples) |

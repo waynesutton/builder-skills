@@ -17,6 +17,7 @@
     { "name": "dev", "group": "coding", "summary": "House style for React, Convex, Convex Auth. Edit it.", "editable": true },
     { "name": "state-machines", "group": "coding", "summary": "Find implicit state machines, report moves and problems" },
     { "name": "sec-check", "group": "security", "summary": "Secret scan, function ledger, attacker path gate, fixes" },
+    { "name": "lapis-sec-check", "group": "security", "summary": "Device app review: hardware, consent, companion page, recovery, release call" },
     { "name": "write", "group": "writing", "summary": "Draft, proof, and audit prose in your voice" },
     { "name": "wrap", "group": "sharing", "summary": "Wrapped-style recap card of your AI coding sessions, no repo names" },
     { "name": "pr-evidence", "group": "sharing", "summary": "Before and after pictures for an issue or PR, drafted, never auto posted" }

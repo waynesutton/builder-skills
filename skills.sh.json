@@ -27,7 +27,8 @@
       "title": "Security",
       "description": "Find real attacker paths before you ship.",
       "skills": [
-        "sec-check"
+        "sec-check",
+        "lapis-sec-check"
       ]
     },
     {

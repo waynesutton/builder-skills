@@ -6,8 +6,7 @@ Three sections. Items move down as they land. An item moves to Completed only af
 
 Owner steps. Full commands in `MIGRATING.md`.
 
-- [ ] `npm publish` 3.3.0 from the repo root. Approve it on npmjs.com if npm stages it. The alias needs no republish.
-- [ ] `cd packages/builder-skills && npm publish` for the `builder-skills` alias, then approve its staged version on npmjs.com. If npm rejects the name, drop `npx builder-skills` from the docs.
+- [ ] Bump `packages/builder-skills` to 3.3.0 and `npm publish` it. The alias is live at 3.0.0, but npx reuses a cached copy for people who ran it before, so they get `unknown skill "pr-evidence"` until the alias version changes.
 - [ ] Optional: publish `scripts/legacy-package/` as `@waynesutton/convex-skills` 1.1.0, then run the deprecate again.
 - [ ] Check https://www.skills.sh/waynesutton/builder-skills shows the Workflow, Coding, Security, Writing, and Moved groups once its cache refreshes.
 - [ ] Test `claude plugin marketplace add waynesutton/builder-skills` then `claude plugin install builder-skills@waynesutton`.
@@ -21,6 +20,10 @@ Owner steps. Full commands in `MIGRATING.md`.
 - [ ] `wrap` year cards and the options guide in `SKILL.md` and the README: done locally, not committed.
 
 ## Completed
+
+- [x] 2026-12-21 New `lapis-sec-check` skill (14 active), from `lapis-sec-check.md`. Security group. Files: `skills/lapis-sec-check/` (SKILL.md, agents/openai.yaml, assets copied from sec-check), `skills/manifest.json`, `.claude-plugin/plugin.json`, `marketplace.json`, `skills.sh.json`, `bin/cli.js`, `.codex/skills/lapis-sec-check`, README, AGENTS.md, GEMINI.md, docs.md, files.md, changelog.md. Not yet in a version; ships in the next publish. Verified: `npm run check` 0 errors; `node bin/cli.js list` shows 14; `add lapis-sec-check` into a scratch folder installs the folder.
+
+- [x] 2026-12-09 Published `@waynesutton/builder-skills` 3.3.0 (ships `wrap` and `pr-evidence`; 3.2.0 was never published). npm staged it; owner approved on npmjs.com. Verified: `npm view` latest is 3.3.0 with `bin` intact; `npx @waynesutton/builder-skills@3.3.0 add pr-evidence` in a scratch dir installs the skill and its tests pass 83 of 83; `npx builder-skills add pr-evidence` works with an empty npm cache and fails with a cache that holds 3.1.0.
 
 - [x] 2026-12-08 builder-skills 3.3.0. New `pr-evidence` skill (13 active): `capture.sh`, `compose.sh` with plain and `--style arrows` boards, `test.sh`. `prds/pr-evidence-skill.md`. Files: `skills/pr-evidence/`, `skills/manifest.json`, `plugin.json`, `marketplace.json`, `skills.sh.json`, `bin/cli.js`, `.codex/skills/pr-evidence`, README, AGENTS.md, GEMINI.md, docs.md, files.md, changelog.md, `package.json`. Verified: `bash skills/pr-evidence/scripts/test.sh` 80 passed 0 failed; `npm run check` 0 errors; `add pr-evidence` into a scratch folder installs the folder and its tests pass there.
 

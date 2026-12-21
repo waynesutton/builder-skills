@@ -4,7 +4,7 @@ Workflow, security, and writing skills for builders shipping Convex apps. This f
 
 ## What this repo is
 
-Thirteen active skills in `skills/<name>/`: six for running a project, three for how the agent codes, one security check, one writing guide, one recap card, one picture proof for PRs. Twelve more folders are retired stubs that point to the official Convex skills. They ship for one release so `npx skills update` delivers the redirect, then go away in 4.0.
+Fourteen active skills in `skills/<name>/`: six for running a project, three for how the agent codes, two security checks, one writing guide, one recap card, one picture proof for PRs. Twelve more folders are retired stubs that point to the official Convex skills. They ship for one release so `npx skills update` delivers the redirect, then go away in 4.0.
 
 `skills/manifest.json` is the one list of skills, groups, and retired names. The CLI (`bin/cli.js`), `index.js`, and the lint (`scripts/check-skills.mjs`) all read it.
 
@@ -71,6 +71,7 @@ prds/                             PRDs for this repo, lessons.md, archive/
 | `dev` | writing app code in the house style |
 | `state-machines` | auditing status fields, a skipped step, a double run move |
 | `sec-check` | before deploy, a public repo, or after AI generated code |
+| `lapis-sec-check` | building, changing, or releasing a Lapis device app |
 | `write` | READMEs, docs, posts, emails, commit messages |
 | `pr-evidence` | an issue or PR needs a before and after picture |
 | `wrap` | a shareable recap card of AI coding sessions |

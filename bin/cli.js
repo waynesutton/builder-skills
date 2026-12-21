@@ -176,6 +176,7 @@ function startCommand(projectDir) {
     ["Writing app code in this house style", "dev"],
     ["Auditing status fields, skipped steps, or double run moves", "state-machines"],
     ["Before deploy, a public repo, or after AI generated code", "sec-check"],
+    ["A Lapis device app: hardware, consent, recovery, release", "lapis-sec-check"],
     ["Posts, docs, READMEs, emails, commit messages", "write"],
     ["A shareable recap card of your AI coding sessions", "wrap"],
     ["A before and after picture for an issue or PR", "pr-evidence"],

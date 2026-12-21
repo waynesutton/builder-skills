@@ -87,6 +87,7 @@ Each skill folder has `SKILL.md`, `agents/openai.yaml` (Codex icon metadata), an
   - `scripts/sec-scan.sh` bash 3.2 secret and pattern scanner
   - `scripts/surface.cjs` per function ledger, `--json`, `--strict`, `--diff`
   - `scripts/changelog.cjs` per repo run log outside the target repo
+- `lapis-sec-check/SKILL.md` device app review: scope, review order, boundaries table (hardware, input and consent, background service, companion page, data and commands, offline recovery, install and updates, publication), an example hotspot test matrix, the release call
 
 ### Writing
 

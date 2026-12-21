@@ -6,7 +6,7 @@
 
 Workflow, building, and writing skills for builders shipping Convex apps. By [Wayne Sutton](https://waynesutton.ai).
 
-Thirteen skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, write like you, post a recap of your week, and show a fix with a before and after picture. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
+Fourteen skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, write like you, post a recap of your week, and show a fix with a before and after picture. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
 
 ```bash
 npx builder-skills
@@ -124,8 +124,15 @@ claude plugin install builder-skills@waynesutton
 | Skill | Use when |
 | --- | --- |
 | [sec-check](skills/sec-check/SKILL.md) | Before a deploy, before a repo goes public, after AI generated code, or to verify a fix |
+| [lapis-sec-check](skills/lapis-sec-check/SKILL.md) | Building or changing a Lapis device app, adding a companion page or background service, verifying a fix, or preparing a release |
 
 `sec-check` ships a secret scanner and a per function ledger in `scripts/`, then makes the agent prove an attacker path before it calls anything a finding. It covers leaked keys, client prefixed secrets, public functions with no auth, identity taken from args, paid AI spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, and CI deploy keys. Every rule comes from a mistake that shipped.
+
+`lapis-sec-check` reviews what a device app does to the device, not just the screen that asks. It maps each sensitive action from trigger to effect, then checks hardware access, focused input and fresh consent, background services, the local companion page, secret handling, offline recovery, install and uninstall, and release contents. Tests run against fake devices and a practice mode, never a live action. It ends with one call: Hold, Needs verification, or Ready for reviewed scope. It uses `sec-check` for the general checks when both are installed.
+
+```bash
+npx builder-skills add lapis-sec-check sec-check
+```
 
 ### Writing
 
@@ -300,7 +307,7 @@ listRetired();                    // [{ name, stub, replacement }]
 ## Repo layout
 
 ```
-skills/              the 13 skills, 12 retired stubs, manifest.json
+skills/              the 14 skills, 12 retired stubs, manifest.json
 templates/           starters copied by init
 bin/cli.js           the CLI
 index.js             programmatic API
