@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Skills by Wayne Sutton for builders shipping Convex apps.",
-    "version": "3.3.0"
+    "version": "3.4.0"
   },
   "plugins": [
     {
       "name": "builder-skills",
       "source": "./",
       "description": "Workflow, security, and writing skills for builders shipping Convex apps. 14 skills.",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "author": {
         "name": "Wayne Sutton",
         "url": "https://waynesutton.ai"

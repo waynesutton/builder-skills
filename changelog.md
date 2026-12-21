@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-21
+
 ### Added
 
 - `lapis-sec-check` skill: a security review for Lapis device apps. Maps each sensitive action from trigger to effect, checks hardware access, focused input and fresh consent, background services, the local companion page, secrets, offline recovery, install and uninstall, and release contents, then gives a Hold, Needs verification, or Ready for reviewed scope call. Tests use fake devices and a practice mode. Security group, next to `sec-check`.
@@ -15,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - README: the skills tables now come right after the intro, before install and Convex setup. Longer notes for `sec-check`, `lapis-sec-check`, `wrap`, and `pr-evidence` moved to a Skill details section, with one picture each.
+- The short `builder-skills` npx package moves from 3.0.0 to 3.4.0, so npx stops reusing an old cached copy and people who ran it before get the new skills.
 
 ## [3.3.0] - 2026-12-08
 

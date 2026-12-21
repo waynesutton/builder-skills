@@ -6,7 +6,7 @@ Three sections. Items move down as they land. An item moves to Completed only af
 
 Owner steps. Full commands in `MIGRATING.md`.
 
-- [ ] Bump `packages/builder-skills` to 3.3.0 and `npm publish` it. The alias is live at 3.0.0, but npx reuses a cached copy for people who ran it before, so they get `unknown skill "pr-evidence"` until the alias version changes.
+- [ ] Wayne: publish 3.4.0. From the repo root run `npm publish`, then `cd packages/builder-skills && npm publish` for the short name. Approve each staged version on npmjs.com if npm holds it. The short name moves from 3.0.0 to 3.4.0, which also ends the stale npx cache that served 3.1.0.
 - [ ] Optional: publish `scripts/legacy-package/` as `@waynesutton/convex-skills` 1.1.0, then run the deprecate again.
 - [ ] Check https://www.skills.sh/waynesutton/builder-skills shows the Workflow, Coding, Security, Writing, and Moved groups once its cache refreshes.
 - [ ] Test `claude plugin marketplace add waynesutton/builder-skills` then `claude plugin install builder-skills@waynesutton`.
