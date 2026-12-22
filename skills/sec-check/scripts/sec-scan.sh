@@ -5,7 +5,8 @@
 # history, secrets with client prefixes, public Convex functions with no auth,
 # paid AI calls with no rate limit, unsigned webhooks, public seed/setup
 # functions, unsafe HTML rendering, and open uploads. Then runs surface.cjs for a
-# per function check, and checks auth TODOs, auth config, lint, CI, and lockfiles.
+# per function check and skills.cjs for the agent skills in the repo, and checks
+# auth TODOs, auth config, lint, CI, and lockfiles.
 #
 # Usage:
 #   bash scripts/sec-scan.sh [project_dir] [--no-history] [--strict]
@@ -25,7 +26,7 @@ for arg in "$@"; do
   case "$arg" in
     --no-history) NO_HISTORY=1 ;;
     --strict) STRICT=1 ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     -*) echo "Unknown flag: $arg" >&2; exit 2 ;;
     *) ROOT="$arg" ;;
   esac
@@ -162,11 +163,16 @@ SAFE_PUBLIC='PUBLISHABLE|ANON_KEY|CLIENT_ID|SITE_KEY|POSTHOG|SENTRY_DSN|MAPBOX_T
 # shellcheck disable=SC2086
 code_hits=$(g -o "$CLIENT_SECRET_RE" . $CODE_INC --include=.env* | grep -vE "$SAFE_PUBLIC" | awk -F: '{print $3" ("$1")"}' | sort -u -k1,1)
 if [ -n "$code_hits" ]; then
-  echo "$code_hits" | while IFS= read -r line; do report CRITICAL "Client prefixed secret in code: $line"; done
+  # A heredoc, not a pipe: a piped loop runs in a subshell and loses the counts
+  while IFS= read -r line; do report CRITICAL "Client prefixed secret in code: $line"; done <<EOF
+$code_hits
+EOF
 fi
 doc_hits=$(g -o "$CLIENT_SECRET_RE" . --include=*.md --include=*.mdx --include=*.json | grep -vE "$SAFE_PUBLIC" | awk -F: '{print $3" ("$1")"}' | sort -u -k1,1)
 if [ -n "$doc_hits" ]; then
-  echo "$doc_hits" | while IFS= read -r line; do report HIGH "Docs tell people to use a client prefixed secret: $line"; done
+  while IFS= read -r line; do report HIGH "Docs tell people to use a client prefixed secret: $line"; done <<EOF
+$doc_hits
+EOF
 fi
 
 # shellcheck disable=SC2086
@@ -389,6 +395,26 @@ if [ -f package.json ] && [ ! -f package-lock.json ] && [ ! -f pnpm-lock.yaml ] 
 fi
 if [ ! -f SECURITY.md ] && [ ! -f .github/SECURITY.md ] && [ ! -f docs/SECURITY.md ]; then
   report LOW "No SECURITY.md. Add one that lists what is public by design (sec-check references/patterns.md section 18, or npx builder-skills init)"
+fi
+
+# ---------------------------------------------------------------------------
+section "12. Agent skills and agent docs"
+# ---------------------------------------------------------------------------
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/skills.cjs" ]; then
+  if skills_out=$(node "$SCRIPT_DIR/skills.cjs" . --tsv 2>/dev/null); then
+    while IFS="$(printf '\t')" read -r tag text; do
+      case "$tag" in
+        HIGH|MEDIUM|LOW) report "$tag" "$text" ;;
+        INFO) echo "    $text" ;;
+      esac
+    done <<EOF
+$skills_out
+EOF
+  else
+    report LOW "skills.cjs could not read this project. Run it directly to see why"
+  fi
+else
+  echo "    Skipped: needs node 18+ and scripts/skills.cjs next to this script"
 fi
 
 # ---------------------------------------------------------------------------

@@ -135,9 +135,16 @@ Most skills are a single `SKILL.md`. These four ship scripts or need more than a
 
 `sec-check` ships a secret scanner and a per function ledger in `scripts/`, then makes the agent prove an attacker path before it calls anything a finding. It covers leaked keys, client prefixed secrets, public functions with no auth, identity taken from args, paid AI spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, and CI deploy keys. Every rule comes from a mistake that shipped.
 
+It also reads the agent skills in your repo. It flags downloads piped into a shell, scripts run on install, browser cookie access, transcripts sent out, and hidden characters. If you decide to keep one, record why, and it stays quiet until the skill changes:
+
+```bash
+node .claude/skills/sec-check/scripts/skills.cjs .
+node .claude/skills/sec-check/scripts/skills.cjs . --accept NAME --reason "why you keep it"
+```
+
 ### lapis-sec-check
 
-`lapis-sec-check` reviews what a device app does to the device itself. It maps each sensitive action from trigger to effect, then checks hardware access, focused input and fresh consent, background services, the local companion page, secret handling, offline recovery, install and uninstall, and release contents. Tests run against fake devices and a practice mode, never a live action. It ends with one call: Hold, Needs verification, or Ready for reviewed scope. It uses `sec-check` for the general checks when both are installed.
+`lapis-sec-check` reviews what a device app does to the device itself. It maps each sensitive action from trigger to effect, then checks hardware access, focused input and fresh consent, background services, the local companion page, secret handling, offline recovery, install and uninstall, bundled agent skills, and release contents. Tests run against fake devices and a practice mode, never a live action. It ends with one call: Hold, Needs verification, or Ready for reviewed scope. It uses `sec-check` for the general checks when both are installed.
 
 ```bash
 npx builder-skills add lapis-sec-check sec-check

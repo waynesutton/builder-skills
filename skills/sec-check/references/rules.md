@@ -192,6 +192,13 @@ Abuse that does not leak data can still take an app down or run up a bill.
 - `CONVEX_DEPLOY_KEY` lives only in protected environments that run on your default branch. Preview deploy keys are for preview builds.
 - Commit a lockfile. Run `npm audit --omit=dev` and fix advisories in auth and crypto packages first.
 - Vendored folders like `.agents/skills`, `.cursor/rules`, and copied samples ship in the repo and get scanned like your code.
+- An agent skill is code that runs with your shell, files, and keys. Read it before you commit it. `scripts/skills.cjs` flags the lines to read first:
+  - a download piped into a shell. The host can change that script after your review
+  - a script run on install or first use, before anyone asked for it
+  - reading browser cookies, or sending a session transcript out. Both can carry secrets
+  - direction overrides and tag characters, which hide text from you but not from the agent
+  - a link that points outside the repo, and a lock file entry from an unknown source
+- A flagged skill is a lead. Many real tools install a CLI this way. It becomes a finding when nobody chose it, its source is unknown, or its text tells the agent to skip consent.
 
 ## 19. Client sinks
 

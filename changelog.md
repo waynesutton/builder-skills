@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.5.0] - 2026-12-22
 
+### Added
+
+- `sec-check`: `scripts/skills.cjs` reviews the agent skills and agent docs in a repo, and the scanner runs it. It flags downloads piped into a shell, scripts run on install or first use, browser cookie access, session transcripts sent out, hidden characters, broken or outside links, and docs that point at missing skills. It lists every source in `skills-lock.json`. `--accept NAME --reason TEXT` records a skill the owner reviewed, and flags it again if it changes.
+- `sec-check`: `scripts/test.sh`, 38 checks for the scanner and the skills check.
+- `lapis-sec-check`: a boundary for agent skills bundled with a device app.
+
+### Fixed
+
+- `sec-check`: secrets exposed by a client prefix now reach the summary and the exit code. The scanner printed the finding but counted 0, so `--strict` could pass. If you gate CI on it, rerun it.
+
 ### Changed
 
 - `sec-check`: new "Tasks, guides and lists" section. Every fix plan, rotation guide, and list of asks is numbered in order, each step starts with "User:" or "Agent:", and the user only gets steps the agent cannot do. The report template's asks use the same labels.

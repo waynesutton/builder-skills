@@ -1,6 +1,6 @@
 ---
 name: sec-check
-description: "Security check and audit for Convex apps and any app with a React, Vite, Next.js, or Expo frontend, built from real incidents across shipped repos. Runs a secret scanner plus a per function surface ledger, then gates every candidate finding on a real attacker path before it gets a severity. Covers leaked keys, client prefixed secrets, public functions with no auth, caller identity taken from args, paid AI and AI Gateway spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, component boundaries, derived data that outlives its source, status moves that skip steps, unbounded reads, and CI deploy keys. Use before any deploy, before making a repo public, when adding AI, webhooks, uploads, env vars, admin features, or agent tools, when reviewing AI generated code or a PR, when checking whether a security fix worked, or when the user says sec check, security check, security audit, pen test, find vulnerabilities, verify the fix, or is this safe to ship."
+description: "Security check and audit for Convex apps and any app with a React, Vite, Next.js, or Expo frontend, built from real incidents. Runs a secret scanner plus a per function surface ledger, then gates every candidate finding on a real attacker path before it gets a severity. Covers leaked keys, client prefixed secrets, public functions with no auth, caller identity taken from args, paid AI and AI Gateway spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, component boundaries, derived data that outlives its source, status moves that skip steps, unbounded reads, CI deploy keys, and risky agent skills. Use before any deploy, before making a repo public, when adding AI, webhooks, uploads, env vars, admin features, agent tools, or agent skills, when reviewing AI generated code or a PR, when checking whether a security fix worked, or when the user says sec check, security check, security audit, pen test, find vulnerabilities, verify the fix, or is this safe to ship."
 ---
 
 # sec-check
@@ -31,7 +31,7 @@ bash <skill-dir>/scripts/sec-scan.sh . --no-history
 
 ## Where the scripts live
 
-`<skill-dir>` below is the folder this skill was installed into, for example `.claude/skills/sec-check`, `.agents/skills/sec-check`, or `~/.claude/skills/sec-check`. The scripts have no dependencies: `sec-scan.sh` needs bash 3.2 or newer, `surface.cjs` and `changelog.cjs` need Node 18 or newer. Run them with `bash` and `node` so file permissions do not matter.
+`<skill-dir>` below is the folder this skill was installed into, for example `.claude/skills/sec-check`, `.agents/skills/sec-check`, or `~/.claude/skills/sec-check`. The scripts have no dependencies: `sec-scan.sh` needs bash 3.2 or newer, the `.cjs` scripts need Node 18 or newer. Run them with `bash` and `node` so file permissions do not matter.
 
 ## Read the project policy first
 
@@ -65,6 +65,14 @@ bash <skill-dir>/scripts/sec-scan.sh . --strict
 Use the path where the skill is installed. `--no-history` skips the git history scan on very large repos. `--strict` fails on HIGH as well as CRITICAL. Install `gitleaks` (`brew install gitleaks`) for the deepest history scan. The script runs its own prefix scan too, since gitleaks has no rule for Convex deploy keys.
 
 If the repo is on GitHub, also pull its secret scanning alerts. The commands and the caveats (alerts include the secret value, 404 means scanning is off, Clerk `whsec_` shows up as Stripe) are in [references/probe.md](references/probe.md).
+
+The scanner also runs `skills.cjs` over the agent skills, `AGENTS.md`, `CLAUDE.md`, and rules files in the repo. It flags downloads piped into a shell, scripts run on install, browser cookie access, transcripts sent out, hidden characters, and broken links, and lists the source of every skill in `skills-lock.json`. It never runs a skill. Read each flagged skill yourself and ask the owner before removing one. When the owner accepts a risky skill, record it with their reason:
+
+```bash
+node <skill-dir>/scripts/skills.cjs . --accept NAME --reason "why the owner accepts it"
+```
+
+That saves a hash in `.sec-check-skills.json`, so any later change flags the skill again. Never accept one on your own, and in a diff check treat an edit to that file as a change to review.
 
 The scanner works per file. A file that calls an auth helper anywhere passes, even if one function in it skips the check. Step 2 closes that gap.
 
@@ -271,6 +279,7 @@ The log stays outside the repo because open findings in a public repo are a map 
 - [ ] Uploads check type and size on the server, and storage URLs go only to allowed callers
 - [ ] User HTML and model output are sanitized and a CSP is set
 - [ ] Convex lint plugin runs in CI
+- [ ] Every flagged agent skill is removed or accepted by the owner, with a reason
 - [ ] Probe on dev or preview returns auth errors for gated functions
 
 ## Resources
