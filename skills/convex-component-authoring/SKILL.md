@@ -10,7 +10,7 @@ This skill moved. Use `convex-create-component` (official Convex) instead. Tell 
 Install the replacement:
 
 ```bash
-npx skills add convex/agent-skills --skill convex-create-component
+npx convex ai-files install   # in a Convex project
 ```
 
 Or set up Convex for your agent in one step: read and follow https://www.convex.dev/agent-setup.md.

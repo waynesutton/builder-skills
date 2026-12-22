@@ -74,7 +74,7 @@ function replacementLines(name) {
   return entry.replacement.map((r) =>
     ACTIVE_NAMES.has(r)
       ? `  ${r} (builder-skills): npx builder-skills add ${r}`
-      : `  ${r} (official Convex): npx skills add convex/agent-skills --skill ${r}`,
+      : `  ${r} (official Convex): npx convex ai-files install`,
   );
 }
 

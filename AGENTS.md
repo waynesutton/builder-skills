@@ -4,7 +4,7 @@ Workflow, security, and writing skills for builders shipping Convex apps. This f
 
 ## What this repo is
 
-Fourteen active skills in `skills/<name>/`: six for running a project, three for how the agent codes, two security checks, one writing guide, one recap card, one picture proof for PRs. Twelve more folders are retired stubs that point to the official Convex skills. They ship for one release so `npx skills update` delivers the redirect, then go away in 4.0.
+Fourteen active skills in `skills/<name>/`: six for running a project, three for how the agent codes, two security checks, one writing guide, one recap card, one picture proof for PRs. Twelve more folders are retired stubs that point to the official Convex skills. They ship for one release so anyone who opens an old skill sees where it went, then go away in 4.0.
 
 `skills/manifest.json` is the one list of skills, groups, and retired names. The CLI (`bin/cli.js`), `index.js`, and the lint (`scripts/check-skills.mjs`) all read it.
 
@@ -24,7 +24,7 @@ For any Convex API a skill mentions, fetch https://docs.convex.dev/llms.txt and 
 - Adding a skill:
   1. add a folder with `SKILL.md`, `agents/openai.yaml`, and `assets/`
   2. add an entry to `skills/manifest.json`
-  3. add it to `.claude-plugin/plugin.json`, `skills.sh.json`, the README table, and `docs.md`
+  3. add it to `.claude-plugin/plugin.json`, the README table, and `docs.md`
   4. run `ln -s ../../skills/<name> .codex/skills/<name>`
   5. run `npm run check`, which fails if any list disagrees with the manifest
 - Retiring a skill: replace `SKILL.md` with a stub under 25 lines, delete its `references/`, and move its manifest entry to `retired` with `stub: true` and a replacement.
@@ -51,7 +51,6 @@ packages/builder-skills/          unscoped npx alias, forwards to the main packa
 scripts/check-skills.mjs          lint, run with npm run check
 scripts/legacy-package/       final release of the old npm name, prints the move
 templates/                        starters copied by init
-skills.sh.json                    how skills.sh groups this repo's skills
 .claude-plugin/                   plugin.json and marketplace.json for Claude Code
 .codex/skills/                    symlinks into skills/ for Codex discovery
 prds/                             PRDs for this repo, lessons.md, archive/

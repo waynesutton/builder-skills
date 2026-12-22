@@ -1,6 +1,5 @@
 # builder-skills
 
-[![skills.sh](https://skills.sh/b/waynesutton/builder-skills)](https://skills.sh/waynesutton/builder-skills)
 [![npm](https://img.shields.io/npm/v/@waynesutton/builder-skills)](https://www.npmjs.com/package/@waynesutton/builder-skills)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -95,18 +94,6 @@ npx builder-skills start                # a short router an agent can follow
 `--target` takes `claude` (`.claude/skills`), `codex` (`.codex/skills`), `cursor` (`.cursor/skills`), `opencode` (`.opencode/skills`), `agents` (`.agents/skills`), a path, or a comma separated list. `--link` symlinks instead of copying. `npx @waynesutton/builder-skills` works the same as `npx builder-skills`.
 
 <details>
-<summary><strong>skills.sh</strong></summary>
-
-```bash
-npx skills add waynesutton/builder-skills
-npx skills add waynesutton/builder-skills --skill sec-check --skill write
-```
-
-The installer asks which skills and which agents. It writes ordinary files you can edit. Pull updates with `npx skills update`.
-
-</details>
-
-<details>
 <summary><strong>Claude Code plugin</strong></summary>
 
 ```bash
@@ -129,8 +116,7 @@ Read https://www.convex.dev/agent-setup.md and follow it.
 That installs the Convex AI files (`convex/_generated/ai/guidelines.md` and `.agents/skills`) and the Convex plugin for each coding agent on your machine. To do it by hand:
 
 ```bash
-npx convex ai-files install                         # in a Convex project
-npx skills add convex/agent-skills                  # official Convex skills, any agent
+npx convex ai-files install                         # official Convex skills, run in a Convex project
 
 claude plugin marketplace add anthropics/claude-plugins-official
 claude plugin install convex@claude-plugins-official --scope user
@@ -266,7 +252,7 @@ Convex's own skills know Convex best, so this repo no longer tries to. It covers
 
 ## Moved in 3.0
 
-The Convex skills that used to live here moved to the official set. Each of the old folders below (except `convex`) still ships for one release as a short stub that names its replacement, so `npx skills update` tells you where to go. Run `npx builder-skills add <old-name>` and the CLI prints the replacement too. The old content is at [commit 82d1ce2](https://github.com/waynesutton/builder-skills/tree/82d1ce2/skills).
+The Convex skills that used to live here moved to the official set. Each of the old folders below (except `convex`) still ships for one release as a short stub that names its replacement. Run `npx builder-skills add <old-name>` and the CLI prints the replacement too. The old content is at [commit 82d1ce2](https://github.com/waynesutton/builder-skills/tree/82d1ce2/skills).
 
 | Old skill | Use instead |
 | --- | --- |
@@ -319,7 +305,6 @@ bin/cli.js           the CLI
 index.js             programmatic API
 packages/builder-skills/  the short npx name, forwards to the main package
 scripts/             check-skills.mjs (npm run check), the redirect package for the old npm name
-skills.sh.json       how the skills.sh page groups skills
 .claude-plugin/      plugin.json and marketplace.json
 .codex/skills/       symlinks into skills/ so Codex finds them in this repo
 prds/                PRDs for this repo and lessons.md
@@ -336,7 +321,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: keep `SKILL.md` under 300 lin
 - [convex/agent-skills](https://github.com/convex/agent-skills), the official Convex skills
 - [convex/convex-agent-plugins](https://github.com/convex/convex-agent-plugins), the official Convex plugins
 - [Convex agent setup](https://www.convex.dev/agent-setup.md)
-- [skills.sh](https://skills.sh), the installer
 - [ui-skills](https://www.ui-skills.com), the CLI shape this one borrows
 
 ## License

@@ -41,7 +41,7 @@ export function listSkills() {
 
 /**
  * Retired skills and what replaced them. Stubs still ship as folders for one
- * release so `npx skills update` delivers the redirect.
+ * release so an old skill still says where it went.
  */
 export function listRetired() {
   return MANIFEST.retired.map((r) => ({ ...r }));

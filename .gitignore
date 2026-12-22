@@ -29,3 +29,7 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Skill installer lock files stay local
+skills-lock.json
+.skill-lock.json

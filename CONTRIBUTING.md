@@ -28,7 +28,7 @@ Every skill in `skills/<name>/` follows the same shape.
 
 1. Create `skills/<name>/SKILL.md`, plus `agents/openai.yaml` and `assets/` (copy from a sibling skill).
 2. Add an entry to `skills/manifest.json` with a group and a one line summary.
-3. Add it to `.claude-plugin/plugin.json` and `skills.sh.json`, add a row to the README table, and add it to `docs.md`.
+3. Add it to `.claude-plugin/plugin.json`, add a row to the README table, and add it to `docs.md`.
 4. Run `ln -s ../../skills/<name> .codex/skills/<name>` so Codex finds it in this repo.
 5. Run `npm run check`. It fails if any of those lists disagree with the manifest.
 

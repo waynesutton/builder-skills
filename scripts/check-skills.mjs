@@ -200,15 +200,6 @@ for (const r of manifest.retired) {
   if (!readme.includes(`\`${r.name}\``)) fail(`README.md: moved table does not mention ${r.name}`);
 }
 
-const skillsSh = readJson("skills.sh.json");
-const grouped = skillsSh.groupings.flatMap((g) => g.skills);
-for (const name of [...active, ...stubs]) {
-  if (!grouped.includes(name)) fail(`skills.sh.json: ${name} is in no group`);
-}
-for (const name of grouped) {
-  if (![...active, ...stubs].includes(name)) fail(`skills.sh.json: ${name} is not a skill folder`);
-}
-
 // Versions agree, and the alias package depends on the current major.
 const pkg = readJson("package.json");
 const pluginVersion = readJson(".claude-plugin/plugin.json").version;

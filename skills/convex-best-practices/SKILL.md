@@ -10,7 +10,7 @@ This skill moved. Use `convex-reviewer` (official Convex) and `convex-optimize` 
 Install the replacement:
 
 ```bash
-npx skills add convex/agent-skills --skill convex-reviewer --skill convex-optimize
+npx convex ai-files install   # in a Convex project
 ```
 
 Or set up Convex for your agent in one step: read and follow https://www.convex.dev/agent-setup.md.

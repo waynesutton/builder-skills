@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-22
+
 ### Changed
 
 - `sec-check`: new "Tasks, guides and lists" section. Every fix plan, rotation guide, and list of asks is numbered in order, each step starts with "User:" or "Agent:", and the user only gets steps the agent cannot do. The report template's asks use the same labels.
+- The CLI and the retired stubs now point to `npx convex ai-files install` for the official Convex skills.
+
+### Removed
+
+- skills.sh: the README badge and install section, `skills.sh.json`, `skills-lock.json`, the npm keyword, and the lint rule that kept the groups in sync. Install with `npx builder-skills` or the Claude Code plugin.
 
 ## [3.4.0] - 2026-12-21
 
