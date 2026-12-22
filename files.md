@@ -4,7 +4,7 @@ One line per file that matters. What it is for, not how it works.
 
 ## Root
 
-- `README.md` what this is, Convex setup, install (picker, commands, skills.sh, plugin), skills by group, starters, what moved in 3.0
+- `README.md` what this is, Convex setup, install (picker, commands, plugin), skills by group, starters, what moved in 3.0
 - `MIGRATING.md` old package and 2.x skills to 3.0, the old to new map, owner publish and deprecate steps
 - `AGENTS.md` context for agents working in this repo: what it is, skill rules, adding and retiring a skill, layout, skill table
 - `CLAUDE.md` symlink to `AGENTS.md`
@@ -17,7 +17,6 @@ One line per file that matters. What it is for, not how it works.
 - `LICENSE` Apache-2.0
 - `package.json` `@waynesutton/builder-skills` 3.2.0, binary `builder-skills`, `check` and `prepublishOnly` scripts
 - `index.js` programmatic API: `listSkills`, `listRetired`, `getSkill`, `getSkillPath`, `getSkillDir`, `getSkillMeta`, `SKILLS`, `GROUPS`, `MANIFEST`
-- `skills.sh.json` groups on the skills.sh repo page: Workflow, Coding, Security, Writing, and the retired stubs
 - `.gitignore` ignores node_modules, env files, `.claude/`, `.cursor/`, `.opencode/`, `.agents/`
 - `.npmignore` keeps agent config folders, `prds/`, `scripts/`, and repo only docs out of the npm package
 
@@ -31,7 +30,7 @@ One line per file that matters. What it is for, not how it works.
 
 ## scripts/
 
-- `check-skills.mjs` lint. Strict YAML scalar rules for frontmatter, name matches folder, line budgets (300 soft, 500 hard, 25 for stubs), references linked and one level deep, banned words and em dashes, no stale old name. Checks that `plugin.json`, `.codex/skills/`, the README tables, `skills.sh.json`, versions, and the alias dependency agree with `skills/manifest.json`. `npm run check`.
+- `check-skills.mjs` lint. Strict YAML scalar rules for frontmatter, name matches folder, line budgets (300 soft, 500 hard, 25 for stubs), references linked and one level deep, banned words and em dashes, no stale old name. Checks that `plugin.json`, `.codex/skills/`, the README tables, versions, and the alias dependency agree with `skills/manifest.json`. `npm run check`.
 - `legacy-package/` final 1.1.0 of the old npm package name (see MIGRATING.md). README plus a bin that prints where everything moved.
 
 ## .claude-plugin/

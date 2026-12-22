@@ -11,7 +11,7 @@ Install the replacement:
 
 ```bash
 npx builder-skills add sec-check
-npx skills add convex/agent-skills --skill convex-authz
+npx convex ai-files install   # in a Convex project
 ```
 
 Or set up Convex for your agent in one step: read and follow https://www.convex.dev/agent-setup.md.

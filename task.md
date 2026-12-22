@@ -8,10 +8,9 @@ Owner steps. Full commands in `MIGRATING.md`.
 
 - [ ] Publish the short name: `cd packages/builder-skills && npm publish`, then approve it on npmjs.com if npm holds it. npm still shows `builder-skills` at 3.0.0.
 - [ ] Optional: publish `scripts/legacy-package/` as `@waynesutton/convex-skills` 1.1.0, then run the deprecate again.
-- [ ] Check https://www.skills.sh/waynesutton/builder-skills shows the Workflow, Coding, Security, Writing, and Moved groups once its cache refreshes.
 - [ ] Test `claude plugin marketplace add waynesutton/builder-skills` then `claude plugin install builder-skills@waynesutton`.
 - [ ] Update the link on waynesutton.ai.
-- [ ] 4.0: delete the 12 retired stub folders, set `stub: false` on their manifest entries, and drop them from `plugin.json` and `skills.sh.json`.
+- [ ] 4.0: delete the 12 retired stub folders, set `stub: false` on their manifest entries, and drop them from `plugin.json`.
 - [ ] Optional: rename the local folder to `builder-skills`.
 
 ## In Progress
@@ -20,6 +19,8 @@ Owner steps. Full commands in `MIGRATING.md`.
 - [ ] `wrap` year cards and the options guide in `SKILL.md` and the README: done locally, not committed.
 
 ## Completed
+
+- [x] 2026-12-22 Removed skills.sh from the repo: badge, install section, `skills.sh.json`, `skills-lock.json`, the npm keyword, and its lint rule. Install commands for the official Convex skills are now `npx convex ai-files install`. Files: README.md, MIGRATING.md, AGENTS.md, CONTRIBUTING.md, docs.md, files.md, `bin/cli.js`, `index.js`, `scripts/`, the 12 retired stubs. Older changelog, PRD, and plan entries keep their mentions as history. Verified: `npm run check` 0 errors.
 
 - [x] 2026-12-22 `sec-check` gets a "Tasks, guides and lists" section: numbered steps, one "User:" or "Agent:" owner each, user steps only when the agent cannot do them. Report asks use the labels. Files: `skills/sec-check/SKILL.md`, changelog.md. Verified: `npm run check` 0 errors; SKILL.md 284 lines.
 

@@ -4,7 +4,7 @@ console.log(`
 @waynesutton/convex-skills was renamed to @waynesutton/builder-skills.
 
   Workflow, security, and writing skills:  npx builder-skills
-  Convex skills (now official):            npx skills add convex/agent-skills
+  Convex skills (now official):            npx convex ai-files install
   Set up Convex for your agent:            read https://www.convex.dev/agent-setup.md
 
 Old to new map: https://github.com/waynesutton/builder-skills/blob/main/MIGRATING.md

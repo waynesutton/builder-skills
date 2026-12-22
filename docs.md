@@ -65,7 +65,6 @@ Copied into a user's project by `builder-skills init`. Nothing is overwritten.
 | [packages/builder-skills/](packages/builder-skills/README.md) | Unscoped `builder-skills` npm alias |
 | [scripts/check-skills.mjs](scripts/check-skills.mjs) | Lint. `npm run check`. Runs before publish. |
 | [scripts/legacy-package/](scripts/legacy-package/README.md) | Final release of the old npm name. Prints where things moved. |
-| [skills.sh.json](skills.sh.json) | Groups on the skills.sh repo page |
 | [.claude-plugin/plugin.json](.claude-plugin/plugin.json) | Claude Code plugin manifest |
 | [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Marketplace manifest for `claude plugin marketplace add` |
 
@@ -89,4 +88,3 @@ Copied into a user's project by `builder-skills init`. Nothing is overwritten.
 | Official Convex plugins | https://github.com/convex/convex-agent-plugins |
 | Anthropic skill creator | https://github.com/anthropics/skills/tree/main/skills/skill-creator |
 | OpenCode skills | https://opencode.ai/docs/skills/ |
-| skills.sh docs | https://www.skills.sh/docs |

@@ -14,13 +14,13 @@ npm uninstall @waynesutton/convex-skills
 npx builder-skills                      # pick skills and agents
 ```
 
-### From skills.sh
+### From an older copy
 
 ```bash
-npx skills update
+npx builder-skills update
 ```
 
-Each retired `convex-*` skill updates to a short stub that names its replacement. Install the replacements, then delete the stub folders.
+It refreshes the skills you have and lists the retired folders it finds. Each retired `convex-*` skill ships as a short stub that names its replacement. Install the replacements, then delete the stub folders.
 
 ### Set up the official Convex skills
 
@@ -30,10 +30,10 @@ Tell your agent:
 Read https://www.convex.dev/agent-setup.md and follow it.
 ```
 
-Or install them directly:
+Or install them directly, from inside a Convex project:
 
 ```bash
-npx skills add convex/agent-skills
+npx convex ai-files install
 ```
 
 ### Old to new
@@ -133,11 +133,3 @@ Run these from the repo root after the 3.0 commit is on `main`.
    ```
 
    Run the deprecate again after this publish so 1.1.0 carries the notice too.
-
-8. Refresh the skills.sh page. It reads `skills.sh.json` after an install with telemetry on.
-
-   ```bash
-   npx skills add waynesutton/builder-skills --skill write -y
-   ```
-
-   Then check https://www.skills.sh/waynesutton/builder-skills after the page cache refreshes.
