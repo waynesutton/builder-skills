@@ -43,7 +43,7 @@ For any Convex API a skill mentions, fetch https://docs.convex.dev/llms.txt and 
 skills/manifest.json              groups, active skills, retired skills
 skills/<name>/SKILL.md            the skill
 skills/<name>/references/*.md     loaded on demand from SKILL.md
-skills/<name>/scripts/            sec-check only: scanner, ledger, run log
+skills/<name>/scripts/            sec-check: scanner, ledger, skills check, run log, tests
 skills/<name>/agents/openai.yaml  Codex icon metadata
 bin/cli.js                        the CLI: picker, add, list, update, start, init
 index.js                          programmatic API
