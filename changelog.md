@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `sec-check`: new "Tasks, guides and lists" section. Every fix plan, rotation guide, and list of asks is numbered in order, each step starts with "User:" or "Agent:", and the user only gets steps the agent cannot do. The report template's asks use the same labels.
+
 ## [3.4.0] - 2026-12-21
 
 ### Added

@@ -219,10 +219,19 @@ Scanner: CRITICAL n, HIGH n, MEDIUM n, LOW n. Ledger: public n, open n, review n
 Checked: secrets, history, public functions, HTTP routes, ... Not checked: ...
 
 ## What I need from you
-1. One concrete action: what, where, and what to send back
+1. User: one concrete action: what, where, and what to send back
 ```
 
 End every report with "What I need from you". Rotations, dashboard checks, and keep or archive decisions belong there, one per item, quickest or most blocking first. If nothing is needed, write "Nothing needed from you right now".
+
+## Tasks, guides and lists
+
+Applies whenever the skill gives steps: a fix plan, a rotation guide, setup instructions, the report's asks, or any list of next actions.
+
+- Number the steps in the order they have to happen.
+- Start every step with its owner: "User:" or "Agent:". One owner per step. If a step needs both, split it in two.
+- Before labelling a step "User:", check whether the agent can do it. Give the user only what needs them: a purchase, a sign in, a key or secret rotation, a decision, or an approval.
+- If the order does not matter, say so and list the user's steps first.
 
 Fingerprints look like `rule:file:function`, for example `3:convex/comments.ts:addComment`, so reruns can match findings. Lead each confirmed row with the attacker and the result in one sentence. Say what you did not cover. A short honest coverage line beats a long report that implies it checked everything.
 

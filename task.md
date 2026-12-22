@@ -6,7 +6,7 @@ Three sections. Items move down as they land. An item moves to Completed only af
 
 Owner steps. Full commands in `MIGRATING.md`.
 
-- [ ] Wayne: publish 3.4.0. From the repo root run `npm publish`, then `cd packages/builder-skills && npm publish` for the short name. Approve each staged version on npmjs.com if npm holds it. The short name moves from 3.0.0 to 3.4.0, which also ends the stale npx cache that served 3.1.0.
+- [ ] Publish the short name: `cd packages/builder-skills && npm publish`, then approve it on npmjs.com if npm holds it. npm still shows `builder-skills` at 3.0.0.
 - [ ] Optional: publish `scripts/legacy-package/` as `@waynesutton/convex-skills` 1.1.0, then run the deprecate again.
 - [ ] Check https://www.skills.sh/waynesutton/builder-skills shows the Workflow, Coding, Security, Writing, and Moved groups once its cache refreshes.
 - [ ] Test `claude plugin marketplace add waynesutton/builder-skills` then `claude plugin install builder-skills@waynesutton`.
@@ -20,6 +20,10 @@ Owner steps. Full commands in `MIGRATING.md`.
 - [ ] `wrap` year cards and the options guide in `SKILL.md` and the README: done locally, not committed.
 
 ## Completed
+
+- [x] 2026-12-22 `sec-check` gets a "Tasks, guides and lists" section: numbered steps, one "User:" or "Agent:" owner each, user steps only when the agent cannot do them. Report asks use the labels. Files: `skills/sec-check/SKILL.md`, changelog.md. Verified: `npm run check` 0 errors; SKILL.md 284 lines.
+
+- [x] 2026-12-22 `@waynesutton/builder-skills` 3.4.0 live on npm. Verified: `npm view` shows 3.4.0; `npx @waynesutton/builder-skills@3.4.0 add lapis-sec-check` in a scratch folder installs the skill.
 
 - [x] 2026-12-21 README reorganized: skills tables first, then install, Convex setup, and a Skill details section. Dropped the wrap year card and the dark pr-evidence board from the README (files kept). Files: README.md, changelog.md, files.md. Verified: `npm run check` 0 errors; every `skills/` link and image path in the README resolves.
 
