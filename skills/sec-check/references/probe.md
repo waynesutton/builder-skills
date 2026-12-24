@@ -42,6 +42,23 @@ curl -s "$DEPLOY/api/mutation" -H "Content-Type: application/json" \
 
 Swap `mutation` for `query` or `action` as needed. Use type correct args, since a validator error never reaches the auth check and proves nothing. Expected: an auth error for gated functions, "could not find public function" for internal ones, and a projected shape for public ones.
 
+## Rank bulk reads with Convex insights (optional)
+
+The ledger marks every public query that calls `.collect()` as `review`, but it cannot see how much data each one reads. [`npx convex insights`](https://docs.convex.dev/cli/reference/insights) can. It reports the last 72 hours of functions that read too many bytes or documents in one transaction, plus write conflicts.
+
+Skip this step in CI, on local deployments, and when nobody is logged in to Convex. The command needs a cloud deployment and a user login. Ask the user before reading production:
+
+```bash
+npx convex insights --details                 # your dev deployment
+npx convex insights --prod --details --json   # production, after the user says yes
+```
+
+- Match each function it names to a ledger row. Review those rows first, public ones before internal ones.
+- A public function that reads far more than its page needs may be getting scraped. It may also be normal growth. Treat it as a lead for the finding gate, never as a finding on its own.
+- Write conflicts are a performance problem. Leave them out of the security report unless a caller can cause them on purpose.
+- After a fix ships, run it again once 72 hours have passed. A warning that is gone supports the fix. It does not prove it.
+- An empty result is not a pass. It says nothing about auth, leaked keys, or who made the calls. If you skipped this step, say so in the report's coverage line.
+
 ## Every address the app answers on
 
 List them: the custom domain, the host's default domain, a recent preview, and the default Convex addresses. Send each the same signed out request and expect the same refusal. Then ask the site for files that should not be there:

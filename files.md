@@ -82,7 +82,7 @@ Each skill folder has `SKILL.md`, `agents/openai.yaml` (Codex icon metadata), an
   - `references/rules.md` the 22 rules, component boundaries, AI generated code checks, common mistakes
   - `references/audit.md` full audit mode: run folder, recon, coverage units, hunt, verify, findings record
   - `references/patterns.md` copy paste fixes 1 to 20, including the SECURITY.md template, an authz test, and a status transition helper
-  - `references/probe.md` manual checks, probing your own deployment, GitHub secret scanning alerts
+  - `references/probe.md` manual checks, ranking bulk reads with Convex insights, probing your own deployment, GitHub secret scanning alerts
   - `scripts/sec-scan.sh` bash 3.2 secret and pattern scanner
   - `scripts/surface.cjs` per function ledger, including Convex Auth sign in functions and bulk reads, `--json`, `--strict`, `--diff`
   - `scripts/changelog.cjs` per repo run log outside the target repo

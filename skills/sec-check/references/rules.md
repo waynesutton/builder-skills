@@ -181,7 +181,7 @@ Search indexes, vector embeddings, caches, exports, digests, and file URLs are c
 
 Abuse that does not leak data can still take an app down or run up a bill.
 
-- Public queries use `.take(n)` or `.paginate()`, not `.collect()` on tables that grow. Turn on `@convex-dev/no-collect-in-query`. The ledger marks every public query that calls `.collect()` as `review`, signed in or not. When the result can never grow large, say why next to `// sec-check: bounded`.
+- Public queries use `.take(n)` or `.paginate()`, not `.collect()` on tables that grow. Turn on `@convex-dev/no-collect-in-query`. The ledger marks every public query that calls `.collect()` as `review`, signed in or not. When the result can never grow large, say why next to `// sec-check: bounded`. When there are many rows, rank them with `npx convex insights` (probe reference).
 - Bulk reads need a limit per user too. One stolen session can page through everything it may read, slowly enough to look normal. Exports and downloads run in a mutation or action, since the rate limiter writes and a query cannot. Give them a short burst limit and a longer hourly cap, keyed on the user. See the patterns reference, section 15.
 - Number args shaped like a score, vote, amount, or quantity get a bound and an integer check on the server. `v.number()` accepts `-1e9` and `Infinity`. Better: compute scores on the server from recorded answers, never accept them from the client.
 - One request never schedules an unbounded number of jobs or emails. Cap fan out per call and per user.

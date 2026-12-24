@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `sec-check`: Convex Auth v2 support. Rule 20 and the fix patterns say to resolve the caller with `getAuthUserId(ctx)`, because a v2 token names a session. `tokenIdentifier` stays the advice for Clerk, WorkOS, and Auth0. The ledger lists files in a v2 app that read `subject` or `tokenIdentifier`.
 - `sec-check`: the ledger lists the public sign in functions Convex Auth exports as a group, for v2 and v1. It used to skip them.
 - `sec-check` rule 22, preview sites are public: own Convex deployment, fake data, test keys, no test reports or source maps on the site. The scanner checks `public/`, `static/`, the Vite and Next.js configs, and deploy keys in pull request workflows.
+- `sec-check`: an optional manual step uses `npx convex insights` to rank functions that read too much data. It asks before reading production, and the scanner still works offline with no login.
 - `sec-check`: 23 more checks in `scripts/test.sh`, 61 in total.
 
 ### Changed
