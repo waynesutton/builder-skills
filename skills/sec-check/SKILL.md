@@ -1,6 +1,6 @@
 ---
 name: sec-check
-description: "Security check and audit for Convex apps and any app with a React, Vite, Next.js, or Expo frontend, built from real incidents. Runs a secret scanner plus a per function surface ledger, then gates every candidate finding on a real attacker path before it gets a severity. Covers leaked keys, client prefixed secrets, public functions with no auth, caller identity taken from args, paid AI and AI Gateway spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, component boundaries, derived data that outlives its source, status moves that skip steps, unbounded reads, CI deploy keys, and risky agent skills. Use before any deploy, before making a repo public, when adding AI, webhooks, uploads, env vars, admin features, agent tools, or agent skills, when reviewing AI generated code or a PR, when checking whether a security fix worked, or when the user says sec check, security check, security audit, pen test, find vulnerabilities, verify the fix, or is this safe to ship."
+description: "Security check and audit for Convex apps and any app with a React, Vite, Next.js, or Expo frontend. Runs a secret scanner plus a per function ledger, then gates every candidate finding on a real attacker path before it gets a severity. Covers leaked keys, client prefixed secrets, public functions with no auth, caller identity taken from args, paid AI and AI Gateway spend, unsigned webhooks, open uploads, unsafe HTML, prompt injection into agent tools, component boundaries, derived data that outlives its source, status moves that skip steps, unbounded reads, CI deploy keys, preview sites, and risky agent skills. Use before any deploy, before making a repo public, when adding AI, webhooks, uploads, env vars, admin features, agent tools, or agent skills, when reviewing AI generated code or a PR, when checking whether a security fix worked, or when the user says sec check, security check, security audit, pen test, find vulnerabilities, verify the fix, or is this safe to ship."
 ---
 
 # sec-check
@@ -83,7 +83,7 @@ node <skill-dir>/scripts/surface.cjs .          # markdown ledger
 node <skill-dir>/scripts/surface.cjs . --json   # for agents and diffs
 ```
 
-The ledger lists every public function, HTTP route, component `httpPrefix`, and env var read. For each function it records the access check it found (direct `ctx.auth`, a `require*` helper, a capability token like `sessionId` compared in code, or a `ctx.run*` call into a checked function), paid calls, rate limits, identity args, and writes to client supplied ids. Status is `open` (write or spend with no access check), `review` (needs a human look), or `ok`.
+The ledger lists every public function, HTTP route, component `httpPrefix`, and env var read. For each function it records the access check it found (direct `ctx.auth`, a `require*` helper, a capability token like `sessionId` compared in code, or a `ctx.run*` call into a checked function), paid calls, rate limits, identity args, and writes to client supplied ids. Status is `open` (write or spend with no access check), `review` (needs a human look), or `ok`. Sign in functions from Convex Auth get their own list. A query that calls `.collect()` is `review` even when signed in, unless marked `// sec-check: bounded`.
 
 Zero dependencies, Node 18 or newer. Honors `functions` in `convex.json`. Open rows are leads, not findings. Step 3 decides.
 
@@ -136,7 +136,7 @@ A key that was ever committed is compromised, even if a later commit deleted it.
 
 Apply the matching rule from [references/rules.md](references/rules.md) and the code in [references/patterns.md](references/patterns.md).
 
-Check the auth foundation before adding any `ctx.auth` check: an `auth.config.ts` with a provider, and a users table keyed on `tokenIdentifier`. The ledger warns when `auth.config.ts` is missing. Without it `ctx.auth.getUserIdentity()` returns null on every call, so a new check either locks everyone out or gets compared against some other client value. On an app with no foundation, make admin and setup functions `internalMutation` or `internalQuery` now (no auth needed), then add a provider, then add ownership checks. Apps built on server sessions or capability tokens check those instead.
+Check the auth foundation before adding any `ctx.auth` check: an `auth.config.ts` with a provider, and one helper that resolves the caller. On Convex Auth v2 that helper calls `getAuthUserId(ctx)`, because the token names a session. On Clerk, WorkOS, or Auth0 it looks up the users table by `tokenIdentifier` (rule 20). The ledger warns when `auth.config.ts` is missing. Without it `ctx.auth.getUserIdentity()` returns null on every call, so a new check either locks everyone out or gets compared against some other client value. On an app with no foundation, make admin and setup functions `internalMutation` or `internalQuery` now (no auth needed), then add a provider, then add ownership checks. Apps built on server sessions or capability tokens check those instead.
 
 Judge a fix in this order, and never trade an earlier item for a later one:
 
@@ -161,11 +161,11 @@ When asked whether something is fixed, trace the original attack path through th
 
 A deleted line, a renamed function, a closed ticket, or a clean scanner run is not proof. Follow moved code. Probe dev (step 7) when the verdict depends on runtime behavior.
 
-The best proof is a test that stays in the repo. With `convex-test`, seed a row as user A, then call the fixed function with `t.withIdentity({ subject: "B" })` and expect it to throw. Run `npx tsc --noEmit` too: an ownership fix that does not typecheck often compares the wrong id type. See [patterns](references/patterns.md#19-an-authz-regression-test).
+The best proof is a test that stays in the repo. With `convex-test`, seed a row as user A, then call the fixed function as user B and expect it to throw. Convex Auth v2 needs a real test session for B, not a made up identity. Run `npx tsc --noEmit` too: an ownership fix that does not typecheck often compares the wrong id type. See [patterns](references/patterns.md#19-an-authz-regression-test).
 
 ## The rules
 
-Twenty one rules. The first twenty each come from a real incident. Read the full rule in [references/rules.md](references/rules.md) before you fix or reject a finding. It also covers component boundaries, checks for AI generated code, a before and after fix, and common mistakes.
+Twenty two rules. The first twenty each come from a real incident. Read the full rule in [references/rules.md](references/rules.md) before you fix or reject a finding. It also covers component boundaries, checks for AI generated code, a before and after fix, and common mistakes.
 
 | # | Rule | # | Rule |
 | --- | --- | --- | --- |
@@ -179,7 +179,7 @@ Twenty one rules. The first twenty each come from a real incident. Read the full
 | 8 | Agent tools that act need the owner | 18 | CI and the supply chain are code |
 | 9 | Webhooks verify before they parse | 19 | Client sinks |
 | 10 | Uploads are typed, sized, and never served as pages | 20 | Auth config and ids |
-| | | 21 | Status moves are checked on the server |
+| 21 | Status moves are checked on the server | 22 | Preview sites are public |
 
 ## Not findings
 
@@ -195,7 +195,7 @@ Report these as hardening notes or leave them out. Counting them as findings bur
 
 ## Steps 6 and 7: manual checks and probing
 
-The scripts cannot see everything. Work the manual checks (internal wrappers, component calls, agent tools, env separation), then probe your own dev or preview deployment signed out and as a second fake user. Commands and expected results are in [references/probe.md](references/probe.md). Probe only deployments you own, and never call a paid action or send real email while testing.
+The scripts cannot see everything. Work the manual checks (internal wrappers, component calls, agent tools, env separation, previews), then probe your own dev or preview deployment signed out and as a second fake user. Commands and expected results are in [references/probe.md](references/probe.md). Probe only deployments you own, and never call a paid action or send real email while testing.
 
 ## Step 8: Rerun
 
@@ -280,11 +280,13 @@ The log stays outside the repo because open findings in a public repo are a map 
 - [ ] User HTML and model output are sanitized and a CSP is set
 - [ ] Convex lint plugin runs in CI
 - [ ] Every flagged agent skill is removed or accepted by the owner, with a reason
+- [ ] Lists and exports are paged, and bulk exports have a per user limit
+- [ ] Previews use their own Convex deployment, fake data, and test keys
 - [ ] Probe on dev or preview returns auth errors for gated functions
 
 ## Resources
 
-- [references/rules.md](references/rules.md): the 21 rules, component boundaries, AI generated code checks
+- [references/rules.md](references/rules.md): the 22 rules, component boundaries, AI generated code checks
 - [references/patterns.md](references/patterns.md): fix code for each rule, the `SECURITY.md` template, an authz regression test, a status transition helper
 - [references/audit.md](references/audit.md): full audit mode
 - [references/probe.md](references/probe.md): manual checks, deployment probes, GitHub secret scanning alerts

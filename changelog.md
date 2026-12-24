@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `sec-check`: Convex Auth v2 support. Rule 20 and the fix patterns say to resolve the caller with `getAuthUserId(ctx)`, because a v2 token names a session. `tokenIdentifier` stays the advice for Clerk, WorkOS, and Auth0. The ledger lists files in a v2 app that read `subject` or `tokenIdentifier`.
+- `sec-check`: the ledger lists the public sign in functions Convex Auth exports as a group, for v2 and v1. It used to skip them.
+- `sec-check` rule 22, preview sites are public: own Convex deployment, fake data, test keys, no test reports or source maps on the site. The scanner checks `public/`, `static/`, the Vite and Next.js configs, and deploy keys in pull request workflows.
+- `sec-check`: 23 more checks in `scripts/test.sh`, 61 in total.
+
+### Changed
+
+- `sec-check`: a public query that calls `.collect()` is now `review` in the ledger, signed in or not, and so is a bulk export with no rate limit. Expect more review rows on the next run. Mark small result sets with `// sec-check: bounded`. `--strict` still fails on open rows only.
+- `sec-check`: leaked deploy key steps now cover deleting the key from the CLI, limiting CI keys to `deployment:deploy`, and checking the deployment's history page.
+- `sec-check`: usage limit advice covers dev deployments, which send no warning emails.
+- `sec-check`: firewall and proxy products are no longer suggested. The skill links to the Convex abuse protection docs only when a user asks for more.
+
 ## [3.5.0] - 2026-12-22
 
 ### Added

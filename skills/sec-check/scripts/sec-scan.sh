@@ -6,7 +6,7 @@
 # paid AI calls with no rate limit, unsigned webhooks, public seed/setup
 # functions, unsafe HTML rendering, and open uploads. Then runs surface.cjs for a
 # per function check and skills.cjs for the agent skills in the repo, and checks
-# auth TODOs, auth config, lint, CI, and lockfiles.
+# auth TODOs, auth config, lint, CI, lockfiles, and what preview sites publish.
 #
 # Usage:
 #   bash scripts/sec-scan.sh [project_dir] [--no-history] [--strict]
@@ -385,6 +385,9 @@ if [ -d .github/workflows ]; then
     if grep -q 'CONVEX_DEPLOY_KEY' "$f" && ! grep -qE '^[[:space:]]+environment:' "$f"; then
       report LOW "$f uses CONVEX_DEPLOY_KEY in a job with no protected environment"
     fi
+    if grep -q 'CONVEX_DEPLOY_KEY' "$f" && grep -qE '(^|[^_a-z])pull_request([^_a-z]|$)' "$f"; then
+      report LOW "$f uses CONVEX_DEPLOY_KEY and runs on pull requests. Confirm that job gets a preview deploy key, never the production one"
+    fi
     if ! grep -qE '^[[:space:]]*permissions:' "$f"; then
       report LOW "$f sets no permissions block, so its token gets the repo default. Add permissions: contents: read"
     fi
@@ -416,6 +419,25 @@ EOF
 else
   echo "    Skipped: needs node 18+ and scripts/skills.cjs next to this script"
 fi
+
+# ---------------------------------------------------------------------------
+section "13. Previews and published files"
+# ---------------------------------------------------------------------------
+# Anything in these folders is served as is, on production and on every preview URL
+for d in public static; do
+  [ -d "$d" ] || continue
+  while IFS= read -r p; do
+    [ -n "$p" ] && report MEDIUM "$p sits in a folder the site publishes. Test reports and source maps show routes, tokens, and source"
+  done <<EOF
+$(find "$d" \( -type d \( -name playwright-report -o -name test-results -o -name coverage \) -prune -print \) -o \( -type f \( -name '*.js.map' -o -name '*.css.map' -o -name lcov.info \) -print \) 2>/dev/null | head -10)
+EOF
+done
+for f in vite.config.* next.config.*; do
+  [ -f "$f" ] || continue
+  if grep -qE "^[^/]*(sourcemap:[[:space:]]*(true|['\"](inline|hidden)['\"])|productionBrowserSourceMaps:[[:space:]]*true)" "$f"; then
+    report LOW "$f builds source maps. Keep them off public sites, or upload them to your error tracker and delete them before deploy"
+  fi
+done
 
 # ---------------------------------------------------------------------------
 printf '\n== Summary\n'

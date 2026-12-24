@@ -20,6 +20,8 @@ Owner steps. Full commands in `MIGRATING.md`.
 
 ## Completed
 
+- [x] 2026-12-24 `sec-check` updated from the Convex docs and Cloudflare's December report: Convex Auth v2, sign in functions in the ledger, bulk reads, rule 22 for previews, deploy key steps, dev usage limits, no firewall products by default. Files: `skills/sec-check/` (SKILL.md, references, `surface.cjs`, `sec-scan.sh`, `test.sh`), changelog.md, files.md. Verified: `test.sh` 61 passed; `npm run check` 0 errors.
+
 - [x] 2026-12-22 `sec-check` counts client prefixed secrets again, and checks agent skills. Files: `skills/sec-check/` (`scripts/sec-scan.sh`, new `scripts/skills.cjs` and `scripts/test.sh`, SKILL.md, `references/rules.md`), `skills/lapis-sec-check/SKILL.md`, README.md, AGENTS.md, docs.md, files.md, changelog.md. Verified: `bash skills/sec-check/scripts/test.sh` 38 passed, and the old scanner fails 6 of them; `npm run check` 0 errors.
 
 - [x] 2026-12-22 Removed skills.sh from the repo: badge, install section, `skills.sh.json`, `skills-lock.json`, the npm keyword, and its lint rule. Install commands for the official Convex skills are now `npx convex ai-files install`. Files: README.md, MIGRATING.md, AGENTS.md, CONTRIBUTING.md, docs.md, files.md, `bin/cli.js`, `index.js`, `scripts/`, the 12 retired stubs. Older changelog, PRD, and plan entries keep their mentions as history. Verified: `npm run check` 0 errors.

@@ -163,6 +163,9 @@ const TODO_AUTH = /(TODO|FIXME|HACK|XXX)[^\n]*(auth|admin|permission|secur|acces
 const DELTA_ARG = /^(delta|amount|qty|quantity|score|points|votes?|increment|incrementBy|by|count|rating|stars|price|credits|balance|weight|bid|stock)$/i;
 const PRIVATE_FIELDS = /\b(email|phone|address|revenue|salary|ssn|password|apiKey|stripeCustomerId|ipAddress)\b/;
 const MARKER = /sec-check:\s*public/;
+// Written next to a .collect() whose result can never grow large
+const BOUNDED = /sec-check:\s*bounded/;
+const BULK_NAME = /^(export|download|dump)([A-Z_]|$)/;
 
 const files = walk(convexDir);
 const sources = new Map(files.map((f) => [f, fs.readFileSync(f, "utf8")]));
@@ -314,7 +317,8 @@ for (const [f, src] of sources) {
       privateFields: kind === "query" && PRIVATE_FIELDS.test(text),
       ownershipHint: OWNERSHIP.test(text),
       todoAuth: TODO_AUTH.test(text) || TODO_AUTH.test(before),
-      collectInQuery: kind === "query" && /\.collect\(\)/.test(text),
+      collectInQuery: kind === "query" && /\.collect\(\s*\)/.test(text) && !BOUNDED.test(text) && !BOUNDED.test(before),
+      bulkByName: kind !== "query" && BULK_NAME.test(name),
       schedulesPublic: /(runAfter|runAt)\([^)]*\bapi\.|ctx\.run(Mutation|Action|Query)\(\s*api\./.test(text),
       refs,
     });
@@ -365,6 +369,8 @@ for (const x of fns) {
   if (x.parentWrites.length && x.access) reasons.push(`inserts into parent ${x.parentWrites.join(", ")} without loading it, check the caller owns or belongs to it`);
   if (x.unboundedNumbers.length) reasons.push(`number arg ${x.unboundedNumbers.join(", ")} has no visible bound, a caller can send -1e9`);
   if (x.privateFields && !x.access && !x.marked) reasons.push("public read touches private fields (email, phone, key), confirm they are never returned");
+  if (x.collectInQuery) reasons.push("returns or reads every matching row with .collect(), use .paginate() or .take(), or mark // sec-check: bounded");
+  if (x.bulkByName && guarded && !x.rateLimited) reasons.push("bulk export with no per user rate limit");
   if (x.todoAuth) reasons.push("TODO or FIXME about auth next to this function");
   if (x.schedulesPublic) reasons.push("schedules or runs an api.* function, target should be internal");
   if (!x.hasArgs) reasons.push("no args validator");
@@ -374,9 +380,76 @@ for (const x of fns) {
   const identityOrTodo = reasons.some((r) => /caller identity|TODO|not found|without sign in/.test(r));
   x.status = !guarded && x.kind !== "query" && (!throttled || identityOrTodo)
     ? "open"
-    : hard || reasons.some((r) => /rate limit|api\.\*|public read|anonymous|parent|no visible bound/.test(r)) ? "review" : "ok";
+    : hard || reasons.some((r) => /rate limit|api\.\*|public read|anonymous|parent|no visible bound|every matching row/.test(r)) ? "review" : "ok";
   if (x.status === "review" && !hard && x.marked && reasons.every((r) => /public read|returns validator|no args/.test(r))) x.status = "ok";
 }
+
+// Convex Auth hands back its public functions as a group, so they never match
+// `export const x = mutation(`. Handles v2 (setupConvexAuth plus setup* sign in
+// methods) and v1 (convexAuth). The library checks these callers itself, so they
+// are listed as ok. Custom methods built on the core are the app's code: review.
+const authExports = [];
+const authVars = new Map(); // variable name -> "core", "method", "custom", or "v1"
+const methodImports = new Set();
+for (const [, src] of sources) {
+  for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@convex-dev\/auth\/methods\/[^"']+["']/g)) {
+    for (const part of m[1].split(",")) {
+      const local = part.trim().split(/\s+as\s+/).pop().trim();
+      if (local) methodImports.add(local);
+    }
+  }
+}
+// What the expression after "=" is, or null when it has nothing to do with Convex Auth
+function authSource(src, at) {
+  const m = /^\s*([A-Za-z_$][\w$]*)\s*(\(\s*([A-Za-z_$][\w$]*)?)?/.exec(src.slice(at, at + 300));
+  if (!m) return null;
+  if (!m[2]) return authVars.get(m[1]) || null;
+  if (m[1] === "setupConvexAuth") return "core";
+  if (m[1] === "convexAuth") return "v1";
+  if (methodImports.has(m[1])) return "method";
+  return authVars.get(m[3]) === "core" ? "custom" : null;
+}
+// Two passes, so a method set up in one file can use a core built in another
+for (let pass = 0; pass < 2; pass++) {
+  for (const [, src] of sources) {
+    for (const m of src.matchAll(/\bconst\s+(\w+)\s*(?::[^=;]+)?=(?![=>])/g)) {
+      const from = authSource(src, m.index + m[0].length);
+      if (from) authVars.set(m[1], from);
+    }
+  }
+}
+for (const [f, src] of sources) {
+  const add = (name, from, index) => {
+    // v1 also hands back the auth helper (not a function) and store (internal)
+    if (from === "v1" && !["signIn", "signOut", "isAuthenticated"].includes(name)) return;
+    authExports.push({
+      id: `${modulePath(f)}:${name}`, ref: `${modulePath(f).split("/").join(".")}.${name}`, file: rel(f),
+      line: src.slice(0, index).split("\n").length, name, builder: "Convex Auth", visibility: "public", kind: "auth",
+      args: [], identityArgs: [], runRefs: [], refs: [], access: from !== "custom", marked: false,
+      accessVia: [from === "custom" ? "none seen" : `Convex Auth ${from === "v1" ? "v1" : "v2"}`],
+      status: from === "custom" ? "review" : "ok",
+      reasons: from === "custom" ? ["custom sign in method, confirm it verifies the user and limits attempts"] : [],
+    });
+  };
+  for (const m of src.matchAll(/export\s+const\s*\{([^}]*)\}\s*(?::[^=;]+)?=/g)) {
+    const from = authSource(src, m.index + m[0].length);
+    if (!from) continue;
+    for (const part of m[1].replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "").split(",")) {
+      const name = part.split(":").pop().trim();
+      if (/^\w+$/.test(name)) add(name, from, m.index);
+    }
+  }
+  for (const m of src.matchAll(/export\s+const\s+(\w+)\s*=\s*(\w+)\.(\w+)\s*(?=;|\n|$)/g)) {
+    if (authVars.has(m[2])) add(m[1], authVars.get(m[2]), m.index);
+  }
+}
+fns.push(...authExports);
+
+// In v2 the token names a session, so subject and tokenIdentifier change at every sign in
+const usesAuthV2 = [...sources.values()].some((src) => /\bsetupConvexAuth\s*\(/.test(src));
+const sessionAsUser = usesAuthV2
+  ? [...sources].filter(([, src]) => /getUserIdentity/.test(src) && /\.tokenIdentifier\b|(?:\w*(?:identity|claims|auth|viewer)\w*|\))\s*[?!]?\.subject\b/i.test(src)).map(([f]) => rel(f))
+  : [];
 
 // HTTP routes, Convex Auth routes, and component HTTP prefixes
 const routes = [];
@@ -450,6 +523,8 @@ const summary = {
   ok: pub.filter((x) => x.status === "ok").length,
   httpRoutes: routes.length,
   undeclaredEnv: env.filter((e) => !e.declared).length,
+  authFunctions: pub.filter((x) => x.kind === "auth").length,
+  sessionAsUser,
   // ctx.auth returns null on every call without a provider config, so ownership checks cannot work yet
   authConfig: ["auth.config.ts", "auth.config.js"].some((n) => fs.existsSync(path.join(convexDir, n))),
 };
@@ -465,11 +540,18 @@ if (flags.has("--json")) {
   L.push(`${summary.public} public functions (${summary.open} open, ${summary.review} review, ${summary.ok} ok), ${summary.internal} internal, ${summary.httpRoutes} HTTP routes, ${summary.undeclaredEnv} env vars read but not declared in convex.config.ts.`, "");
   L.push("Every open or review row is a lead, not a finding. Confirm it by reading the function, then record it with the finding gate in SKILL.md.", "");
   if (!summary.authConfig) L.push("No `auth.config.ts` in the Convex folder, so `ctx.auth.getUserIdentity()` returns null on every call. Do not add `ctx.auth` checks yet: make admin functions internal first, add an auth provider, then add ownership checks. Apps on custom sessions or capability tokens can ignore this.", "");
-  const show = pub.filter((x) => x.status === "open" || x.status === "review" || flags.has("--all"));
+  if (sessionAsUser.length) L.push(`Convex Auth v2 is set up, and these files read \`subject\` or \`tokenIdentifier\`: ${sessionAsUser.map((f) => `\`${f}\``).join(", ")}. In v2 those identify a session, not a user. Use \`getAuthUserId(ctx)\`, unless the token comes from another provider.`, "");
+  const show = pub.filter((x) => x.kind !== "auth" || x.status !== "ok").filter((x) => x.status === "open" || x.status === "review" || flags.has("--all"));
   const order = { open: 0, review: 1, ok: 2 };
   if (show.length) {
     L.push("## Public functions", "", "| Status | Function | Kind | Where | Access check | Why |", "| --- | --- | --- | --- | --- | --- |");
     show.sort((a, b) => order[a.status] - order[b.status] || a.id.localeCompare(b.id)).forEach((x) => L.push(row(x)));
+    L.push("");
+  }
+  const signIn = pub.filter((x) => x.kind === "auth" && x.status === "ok");
+  if (signIn.length) {
+    L.push("## Sign in functions from Convex Auth", "", "Public, and checked by the library. Confirm the list matches the sign in methods the app means to offer.", "");
+    for (const f of new Set(signIn.map((x) => x.file))) L.push(`- ${f}: ${signIn.filter((x) => x.file === f).map((x) => `\`${x.name}\``).join(", ")}`);
     L.push("");
   }
   if (routes.length) {
@@ -481,7 +563,8 @@ if (flags.has("--json")) {
   if (undeclared.length) {
     L.push("## Env vars not declared in convex.config.ts", "", undeclared.map((e) => `\`${e.name}\``).join(", "), "", "Declare them in `defineApp({ env })` so a missing secret fails the deploy, and read them from `env` in `_generated/server`.", "");
   }
-  if (!flags.has("--all") && summary.ok) L.push(`${summary.ok} ok functions hidden. Rerun with --all to list them.`, "");
+  const hidden = summary.ok - signIn.length;
+  if (!flags.has("--all") && hidden) L.push(`${hidden} ok functions hidden. Rerun with --all to list them.`, "");
   out = L.join("\n");
 }
 

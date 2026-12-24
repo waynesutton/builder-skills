@@ -57,7 +57,8 @@ Split the work so nothing falls between agents. One unit per row, and every unit
 | Agents | Tools, threads, approvals, retrieved context, step caps | 8, 15 |
 | Data lifecycle | Search and vector indexes, exports, deletes, status changes | 12, 16 |
 | Client | Links, redirects, postMessage, key storage | 19 |
-| Auth config | Providers, `applicationID`, user keying, explicit table ids | 20 |
+| Auth config | Providers, `applicationID`, how the caller is resolved, unfinished sign in, explicit table ids | 20 |
+| Previews and addresses | Preview deployments, default env vars, seed function, published files, every URL that serves the app | 22 |
 | Supply chain | Workflows, deploy keys, lockfile, `npm audit`, vendored folders | 18 |
 
 Mark a unit `done` with a one line result, `partial` with what is left, or `skipped` with why. Never leave one blank.

@@ -8,7 +8,9 @@ Steps 6 and 7 of the quick check. Run them after the scanner, ledger, and findin
 - Any `internalMutation` called from a public wrapper receives ids the wrapper already verified.
 - Component calls (`components.*`) happen after the app function checks auth, since components have no `ctx.auth`. Every `httpPrefix` in `convex.config.ts` is a deliberate public surface.
 - Agent tools are listed, and each side effect tool is gated (rules 8 and 15).
-- Dev and prod use different keys, and prod env has no leftover bootstrap secrets.
+- Dev, preview, and prod use different keys, and prod env has no leftover bootstrap secrets.
+- Preview deploys follow rule 22: their own Convex deployment, fake data, test keys, and no test reports or source maps on the site.
+- Production and preview have a usage warning threshold, and dev has a disable threshold (rule 17).
 
 ## Step 7: Probe your own deployment
 
@@ -28,7 +30,9 @@ npx convex run tasks:get '{"taskId":"<id owned by user a>"}' \
   --identity '{"subject":"probe-b","issuer":"https://probe.invalid","tokenIdentifier":"https://probe.invalid|probe-b"}'
 ```
 
-Both should fail with an auth or not found error. `npx convex run` uses admin access and can call internal functions, so it proves the auth check, not visibility. To prove a function is unreachable from the internet, call it the way a browser would:
+Both should fail with an auth or not found error. On Convex Auth v2 the second command proves nothing: a made up identity has no session, so it counts as signed out. Sign in to the dev app as a second test user, or use the `convex-test` pattern in the patterns reference, section 19.
+
+`npx convex run` uses admin access and can call internal functions, so it proves the auth check, not visibility. To prove a function is unreachable from the internet, call it the way a browser would:
 
 ```bash
 DEPLOY=https://YOUR-DEV-DEPLOYMENT.convex.cloud
@@ -37,6 +41,19 @@ curl -s "$DEPLOY/api/mutation" -H "Content-Type: application/json" \
 ```
 
 Swap `mutation` for `query` or `action` as needed. Use type correct args, since a validator error never reaches the auth check and proves nothing. Expected: an auth error for gated functions, "could not find public function" for internal ones, and a projected shape for public ones.
+
+## Every address the app answers on
+
+List them: the custom domain, the host's default domain, a recent preview, and the default Convex addresses. Send each the same signed out request and expect the same refusal. Then ask the site for files that should not be there:
+
+```bash
+SITE=https://YOUR-PREVIEW-URL
+for p in playwright-report/index.html test-results coverage/index.html .env .git/config; do
+  curl -s -o /dev/null -w "%{http_code} $p\n" "$SITE/$p"
+done
+```
+
+A single page app often answers 200 with its own HTML for any path. Compare with a nonsense path before you call it a leak.
 
 ## Browser side checks
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for sec-scan.sh and skills.cjs. Builds small fake projects in a temp
+# Tests for sec-scan.sh, surface.cjs, and skills.cjs. Builds small fake projects in a temp
 # folder, so nothing risky is stored in this repo. No network. Bash 3.2, Node 18+.
 #
 # Usage: bash scripts/test.sh
@@ -19,6 +19,7 @@ no()  { if printf '%s' "$2" | grep -qF -- "$3"; then bad "$1 (found: $3)"; else 
 app() { mkdir -p "$TMP/$1/src"; echo '{"name":"t"}' > "$TMP/$1/package.json"; }
 skill() { mkdir -p "$TMP/$1/.agents/skills/$2"; printf -- '---\nname: %s\ndescription: "x"\n---\n%b\n' "$2" "$3" > "$TMP/$1/.agents/skills/$2/SKILL.md"; }
 scan() { OUT=$(bash "$HERE/sec-scan.sh" "$TMP/$1" --no-history ${2:-} 2>&1); CODE=$?; }
+ledger() { OUT=$(node "$HERE/surface.cjs" "$TMP/$1" ${2:-} 2>&1); CODE=$?; }
 skills() { OUT=$(node "$HERE/skills.cjs" "$TMP/$1" --tsv); }
 
 # 1. Printed findings reach the counters and the exit code
@@ -88,6 +89,70 @@ echo 'one more line' >> "$TMP/acc/.agents/skills/tool/SKILL.md"
 skills acc; has "a changed skill is flagged again" "$OUT" "Skill tool changed since it was accepted"
 echo '{' > "$TMP/acc/.sec-check-skills.json"
 skills acc; has "a broken accept file accepts nothing" "$OUT" "MEDIUM	Skill tool"; has "a broken accept file is reported" "$OUT" "is not valid JSON"
+
+# 6. Convex Auth functions in the ledger
+app v2; mkdir -p "$TMP/v2/convex"; echo 'export default {};' > "$TMP/v2/convex/auth.config.ts"
+cat > "$TMP/v2/convex/auth.ts" <<'E'
+import { setupConvexAuth } from "@convex-dev/auth/server";
+import { setupUsernamePassword } from "@convex-dev/auth/methods/username-password/server";
+import { setupGoogle as google } from "@convex-dev/auth/methods/google/server";
+export const auth = setupConvexAuth({ component: components.auth });
+export const { signOut, refreshSession, isAuthenticated } = auth;
+export const {
+  signUpWithUsernamePassword, // new accounts
+  signInWithUsernamePassword: logIn,
+} = setupUsernamePassword(auth, { component: components.authPassword }).attachUserCallbacks({ createUser: internal.users.createUser });
+const g = google(auth, {});
+export const startGoogle = g.startSignInWithGoogle;
+export const { signInWithCode } = setupCode(auth, {});
+export const { a, b } = somethingElse();
+E
+ledger v2 --strict; is "library sign in is not open" "$CODE" 0
+has "all v2 functions listed" "$OUT" '- convex/auth.ts: `signOut`, `refreshSession`, `isAuthenticated`, `signUpWithUsernamePassword`, `logIn`, `startGoogle`'
+has "custom method needs review" "$OUT" '| review | `auth:signInWithCode`'
+has "count includes them" "$OUT" "7 public functions (0 open, 1 review, 6 ok)"
+no "unrelated groups are ignored" "$OUT" "somethingElse"; no "no session warning yet" "$OUT" "identify a session"
+echo 'export async function me(ctx) { const i = await ctx.auth.getUserIdentity(); return i.tokenIdentifier; }' > "$TMP/v2/convex/me.ts"
+echo 'export async function send(ctx, args) { await ctx.auth.getUserIdentity(); return args.subject; }' > "$TMP/v2/convex/mail.ts"
+ledger v2; no "an email subject is quiet" "$OUT" "mail.ts"; has "session used as user id" "$OUT" '`convex/me.ts`. In v2 those identify a session'
+app v1; mkdir -p "$TMP/v1/convex"
+echo 'export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({ providers: [] });' > "$TMP/v1/convex/auth.ts"
+echo 'export async function me(ctx) { return (await ctx.auth.getUserIdentity()).tokenIdentifier; }' > "$TMP/v1/convex/me.ts"
+ledger v1; has "v1 lists public functions only" "$OUT" '- convex/auth.ts: `signIn`, `signOut`, `isAuthenticated`'; no "v1 has no session warning" "$OUT" "identify a session"
+
+# 7. Bulk reads
+app bulk; mkdir -p "$TMP/bulk/convex"
+cat > "$TMP/bulk/convex/items.ts" <<'E'
+export const all = query({ args: {}, handler: async (ctx) => { const u = await requireUser(ctx); return await ctx.db.query("items").withIndex("by_user", (q) => q.eq("userId", u._id)).collect(); } });
+
+
+export const paged = query({ args: {}, handler: async (ctx, a) => { await requireUser(ctx); return await ctx.db.query("items").paginate(a.p); } });
+
+
+// sec-check: bounded, five plans at most
+export const plans = query({ args: {}, handler: async (ctx) => { await requireUser(ctx); return await ctx.db.query("plans").collect(); } });
+
+
+export const exportItems = mutation({ args: {}, handler: async (ctx) => { await requireUser(ctx); return []; } });
+
+
+export const exportLimited = mutation({ args: {}, handler: async (ctx) => { await requireUser(ctx); await rateLimiter.limit(ctx, "x"); return []; } });
+E
+ledger bulk --strict; is "bulk reads do not block strict" "$CODE" 0
+has "signed in collect is review" "$OUT" '| review | `items:all`'; has "export with no limit is review" "$OUT" '| review | `items:exportItems`'
+no "paged query is quiet" "$OUT" 'items:paged'; no "bounded marker is honored" "$OUT" 'items:plans'; no "limited export is quiet" "$OUT" 'items:exportLimited'
+
+# 8. Previews and published files
+app pre; mkdir -p "$TMP/pre/public/playwright-report" "$TMP/pre/public/js" "$TMP/pre/.github/workflows"
+echo x > "$TMP/pre/public/js/app.js.map"; echo x > "$TMP/pre/public/logo.svg"
+echo 'export default { build: { sourcemap: true } }' > "$TMP/pre/vite.config.ts"
+printf 'on: pull_request\nenv:\n  K: ${{ secrets.CONVEX_DEPLOY_KEY }}\n' > "$TMP/pre/.github/workflows/pr.yml"
+printf 'on: push\nenv:\n  K: ${{ secrets.CONVEX_DEPLOY_KEY }}\n' > "$TMP/pre/.github/workflows/main.yml"
+scan pre
+has "published test report" "$OUT" "[MEDIUM] public/playwright-report sits"; has "published source map" "$OUT" "[MEDIUM] public/js/app.js.map sits"
+no "normal public file is quiet" "$OUT" "logo.svg"; has "source maps in config" "$OUT" "[LOW] vite.config.ts builds source maps"
+has "deploy key on pull requests" "$OUT" "pr.yml uses CONVEX_DEPLOY_KEY and runs on pull requests"; no "push only workflow is quiet" "$OUT" "main.yml uses CONVEX_DEPLOY_KEY and runs"
+echo 'export default { build: { sourcemap: false } }' > "$TMP/pre/vite.config.ts"; scan pre; no "source maps off is quiet" "$OUT" "builds source maps"
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

@@ -29,6 +29,8 @@ Copy these into a project when a finding needs a fix. Each pattern matches a rul
 
 New functions import from `./access`, never from `./_generated/server`, unless the file is intentionally public.
 
+This version is for Clerk, WorkOS, Auth0, and other outside providers. On Convex Auth v2, swap in the `requireUser` and `authedAction` below it.
+
 ```ts
 // convex/access.ts
 import { ConvexError } from "convex/values";
@@ -80,6 +82,31 @@ export const authedAction = customAction(
   }),
 );
 ```
+
+Convex Auth v2: the token names a session, so ask the library for the user. `getAuthUserId` returns null once the session is signed out, revoked, or expired.
+
+```ts
+// convex/access.ts, Convex Auth v2
+import { getAuthUserId } from "@convex-dev/auth/server";
+
+export async function requireUser(ctx: QueryCtx | MutationCtx) {
+  const userId = await getAuthUserId(ctx);
+  const user = userId === null ? null : await ctx.db.get("users", userId);
+  if (!user) throw new ConvexError({ code: "UNAUTHENTICATED" });
+  return user;
+}
+
+export const authedAction = customAction(
+  action,
+  customCtx(async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new ConvexError({ code: "UNAUTHENTICATED" });
+    return { userId };
+  }),
+);
+```
+
+If the users table or the auth component has another name, `getAuthUserId` takes both. See the [server API](https://docs.convex.dev/convex-auth-api/server).
 
 Usage keeps the normal shape, with `ctx.user` available:
 
@@ -202,6 +229,8 @@ export const generate = internalAction({
 ```
 
 `ctx.meta.getRequestMetadata()` works in mutations, actions, and HTTP actions. If `ctx.meta` is missing, upgrade `convex`. Test with `t.withRequestMetadata({ ip: "203.0.113.7" })` in `convex-test`.
+
+On Convex Auth v2, use `getAuthUserId(ctx)` in place of the identity and pass that id as the `aiPerUser` key. `tokenIdentifier` is per session there, so signing in again would reset the limit.
 
 Set a hard monthly spend limit in every provider dashboard. Limits in code protect against abuse. Spend caps protect against bugs in your limits.
 
@@ -467,7 +496,7 @@ Rotate first. A rotated key in history is harmless. An unrotated key is live no 
 
 | Leaked | Where to rotate |
 | --- | --- |
-| Convex deploy key | Dashboard, deployment, Settings, Deploy Keys: revoke and recreate |
+| Convex deploy key | `npx convex deployment token delete NAME --deployment prod`, or Dashboard, deployment, Settings, Deploy keys. Recreate it with only `deployment:deploy` for CI, then check the deployment's history page |
 | Clerk secret key | Clerk dashboard, API Keys: roll secret (prod and dev instances separately) |
 | Clerk webhook secret | Clerk dashboard, Webhooks, endpoint: roll signing secret |
 | OpenAI, Anthropic, Google, xAI, Groq, Mistral | Provider console, API keys: delete and create |
@@ -661,9 +690,29 @@ export const listPublic = query({
 
 Rules:
 
+- A signed in export needs a limit per user as well as pages. Queries cannot use up a rate limit, so make it a mutation:
+
+```ts
+// convex/exports.ts. In convex/limits.ts, import MINUTE and add:
+//   exportBurst: { kind: "fixed window", rate: 20, period: MINUTE },
+//   exportHourly: { kind: "fixed window", rate: 200, period: HOUR },
+export const exportPage = authedMutation({
+  args: { cursor: v.union(v.string(), v.null()) },
+  handler: async (ctx, args) => {
+    const key = ctx.user._id;
+    await rateLimiter.limit(ctx, "exportBurst", { key, throws: true });
+    await rateLimiter.limit(ctx, "exportHourly", { key, throws: true });
+    return await ctx.db
+      .query("tasks")
+      .withIndex("by_userId", (q) => q.eq("userId", ctx.user._id))
+      .paginate({ cursor: args.cursor, numItems: 100 });
+  },
+});
+```
+
 - Clamp `numItems` on the server. The client picks the cursor, not the page size ceiling.
 - A mutation that schedules work caps the count per call (for example 100 recipients) and rate limits per user. Bigger jobs go through a workpool or a batch internal action.
-- Set usage limits on prod in the dashboard: Settings, Usage limits. Start with a warning threshold. A disable threshold stops the whole deployment, so set it well above normal traffic.
+- Set usage limits on prod in the dashboard: Settings, Usage limits. Start with a warning threshold. A disable threshold stops the whole deployment, so set it well above normal traffic. On dev, set a disable threshold: dev has no warnings and no emails.
 - Add a team spending limit in team billing settings as the second cap.
 
 ## 16. Storage URLs and delete cascades
@@ -749,6 +798,7 @@ Rules:
 
 - Pull request jobs use `on: pull_request`, which gets no secrets from forks. Never pair `pull_request_target` with a checkout of the PR head.
 - Production deploy keys live in a protected environment limited to `main`. Preview builds use a preview deploy key.
+- Create the CI key with only the `deployment:deploy` permission. Leave data, logs, and env var access off.
 - Pin third party actions to a tag you trust or a commit SHA. `npm ci` with a committed lockfile, never `npm install` in CI.
 - Set `permissions: contents: read` at the top of every workflow and `persist-credentials: false` on checkout, so a compromised step cannot push.
 
@@ -876,6 +926,7 @@ Rules:
 
 - Test three callers for each fixed function: the owner (works), another signed in user (throws), and nobody (throws).
 - `tokenIdentifier` in `withIdentity` must match the seeded users row, or every call fails for the wrong reason and the test proves nothing.
+- On Convex Auth v2 a made up identity never works, because the library looks up a real session. Sign up through the app's own function in the test, then use `t.withIdentity(sessionIdentity(result.tokens))`. The helper and the setup are in the [test API](https://docs.convex.dev/convex-auth-api/test).
 - Add `"test": "vitest run"` and run it next to `npx tsc --noEmit` in CI. Install: `npm install -D convex-test vitest @edge-runtime/vm`, and set `environment: "edge-runtime"` in `vitest.config.ts`.
 
 ## 20. Status transitions checked on the server

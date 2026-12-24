@@ -79,15 +79,15 @@ Each skill folder has `SKILL.md`, `agents/openai.yaml` (Codex icon metadata), an
 ### Security
 
 - `sec-check/SKILL.md` modes, project policy first, scanner and ledger, the finding gate, severity, verify a fix, report format, run log, pre ship gate
-  - `references/rules.md` the 21 rules, component boundaries, AI generated code checks, common mistakes
+  - `references/rules.md` the 22 rules, component boundaries, AI generated code checks, common mistakes
   - `references/audit.md` full audit mode: run folder, recon, coverage units, hunt, verify, findings record
   - `references/patterns.md` copy paste fixes 1 to 20, including the SECURITY.md template, an authz test, and a status transition helper
   - `references/probe.md` manual checks, probing your own deployment, GitHub secret scanning alerts
   - `scripts/sec-scan.sh` bash 3.2 secret and pattern scanner
-  - `scripts/surface.cjs` per function ledger, `--json`, `--strict`, `--diff`
+  - `scripts/surface.cjs` per function ledger, including Convex Auth sign in functions and bulk reads, `--json`, `--strict`, `--diff`
   - `scripts/changelog.cjs` per repo run log outside the target repo
   - `scripts/skills.cjs` agent skills check: risky lines, hidden characters, links, lock file sources, owner accepted skills. `sec-scan.sh` runs it
-  - `scripts/test.sh` 38 checks for the scanner and the skills check, built in a temp folder
+  - `scripts/test.sh` 61 checks for the scanner, the ledger, and the skills check, built in a temp folder
 - `lapis-sec-check/SKILL.md` device app review: scope, review order, boundaries table (hardware, input and consent, background service, companion page, data and commands, offline recovery, install and updates, bundled agent skills, publication), an example hotspot test matrix, the release call
 
 ### Writing

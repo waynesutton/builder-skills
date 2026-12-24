@@ -1,6 +1,6 @@
 # Rules
 
-Rules 1 to 20 come from mistakes that already shipped. Where an incident is on record, the rule names it first. Rule 21 comes from an audit pattern and has no incident on record yet. Fix code for each rule is in the patterns reference.
+Rules 1 to 20 come from mistakes that already shipped. Where an incident is on record, the rule names it first. Rule 21 comes from an audit pattern and has no incident on record yet. Rule 22 comes from an attack Cloudflare reported, not from our own repos. Fix code for each rule is in the patterns reference.
 
 ## Contents
 
@@ -25,6 +25,7 @@ Rules 1 to 20 come from mistakes that already shipped. Where an incident is on r
 - 19. Client sinks
 - 20. Auth config and ids
 - 21. Status moves are checked on the server
+- 22. Preview sites are public
 - Component boundaries
 - AI generated code checks
 - One fix, before and after (rule 3)
@@ -40,6 +41,7 @@ Incidents: Clerk `sk_live_` keys and a webhook secret committed in `.env` files 
 - Run `gitleaks protect --staged` in a pre-commit hook and turn on GitHub push protection.
 - A key in docs, tests, examples, or dead code still counts. Anyone who reads the repo gets it. A file named `test` or `example` does not prove the value is a dummy, and unknown validity lowers confidence, not severity to zero.
 - Never test a found key against the provider to see if it works. Rotate it.
+- After a leaked Convex deploy key, delete it, then look at what it did. The deployment's history page (Convex Professional) lists function deploys, index changes, and env var changes. Anything the team did not do means the env vars on that deployment leaked too, so rotate them. See the patterns reference, section 11.
 
 ## 2. Client prefixes publish the value
 
@@ -61,7 +63,7 @@ Incidents: an agent dashboard whose password login only gated the React UI and l
 - Derive identity from `ctx.auth`. Never accept the caller's `userId`, `authorId`, `userName`, or `isAdmin` as an argument. After `ctx.db.get(id)`, check ownership and throw the same `NOT_FOUND` for missing and not owned.
 - Check every function on its own. One correct check in a file says nothing about the next export down.
 - A `v.id()` arg stored on a new row (`projectId`, `boardId`, `roomId`, `conversationId`) needs the parent checked too: load it and confirm the caller owns it or is a member. Writing into someone else's container is the same bug as editing their row, and it survives an identity arg fix. Impact depends on reads: if every read of that table is also scoped by the caller's id, it is a hardening note.
-- Compare owner fields against the same kind of value they store. A field typed `v.id("users")` never equals `identity.subject`, so the check either locks every owner out or gets loosened until it passes. Resolve the caller's `users` row through the `tokenIdentifier` index and compare `_id`.
+- Compare owner fields against the same kind of value they store. A field typed `v.id("users")` never equals `identity.subject`, so the check either locks every owner out or gets loosened until it passes. Resolve the caller's `users` row (rule 20 says how for each auth provider) and compare `_id`.
 - A public query that takes a client id and returns email, phone, revenue, or keys for that id is a leak even though it only reads.
 
 ## 4. Signed in is not admin
@@ -179,17 +181,20 @@ Search indexes, vector embeddings, caches, exports, digests, and file URLs are c
 
 Abuse that does not leak data can still take an app down or run up a bill.
 
-- Public queries use `.take(n)` or `.paginate()`, not `.collect()` on tables that grow. Turn on `@convex-dev/no-collect-in-query`.
+- Public queries use `.take(n)` or `.paginate()`, not `.collect()` on tables that grow. Turn on `@convex-dev/no-collect-in-query`. The ledger marks every public query that calls `.collect()` as `review`, signed in or not. When the result can never grow large, say why next to `// sec-check: bounded`.
+- Bulk reads need a limit per user too. One stolen session can page through everything it may read, slowly enough to look normal. Exports and downloads run in a mutation or action, since the rate limiter writes and a query cannot. Give them a short burst limit and a longer hourly cap, keyed on the user. See the patterns reference, section 15.
 - Number args shaped like a score, vote, amount, or quantity get a bound and an integer check on the server. `v.number()` accepts `-1e9` and `Infinity`. Better: compute scores on the server from recorded answers, never accept them from the client.
 - One request never schedules an unbounded number of jobs or emails. Cap fan out per call and per user.
 - Set Convex usage limits on prod with a warning threshold. A disable threshold turns the whole deployment off when hit, so an attacker driving cost can turn a bill problem into an outage. Pick disable levels with that in mind.
-- For layer 7 rate limits or a WAF, put the deployment behind your own Cloudflare zone, or a Vercel rewrite for HTTP actions only. Convex handles layer 3 and 4.
+- Usage limit emails go to the whole team for production and preview deployments. Dev deployments send no email and have no warning threshold, so set a disable threshold there, above all when agents run unattended.
+- Do not suggest a firewall, CDN, or proxy product. Auth, limits in code, and usage limits come first, and Convex includes network level DDoS protection on every deployment. If the user asks for more, point them to the [abuse protection docs](https://docs.convex.dev/production/abuse-protection). Tell them the default Convex addresses stay reachable and skip whatever sits in front of a custom domain. Convex support can turn those addresses off, but most apps should not need that.
 - Avoid `Date.now()` in queries. It breaks caching and makes reads more expensive.
 
 ## 18. CI and the supply chain are code
 
 - A `pull_request_target` workflow that checks out the PR head runs strangers' code with your secrets. Use `pull_request` or never check out the head.
 - `CONVEX_DEPLOY_KEY` lives only in protected environments that run on your default branch. Preview deploy keys are for preview builds.
+- A deploy key gets only what its job needs. A CI key needs `deployment:deploy` and nothing that reads data or env vars. An agent gets a key for its own dev deployment, never prod: `npx convex deployment token create NAME --save-env`.
 - Commit a lockfile. Run `npm audit --omit=dev` and fix advisories in auth and crypto packages first.
 - Vendored folders like `.agents/skills`, `.cursor/rules`, and copied samples ship in the repo and get scanned like your code.
 - An agent skill is code that runs with your shell, files, and keys. Read it before you commit it. `scripts/skills.cjs` flags the lines to read first:
@@ -210,7 +215,11 @@ Abuse that does not leak data can still take an app down or run up a bill.
 ## 20. Auth config and ids
 
 - `convex/auth.config.ts` sets `applicationID` for every provider. Without it Convex skips the `aud` check, so a token minted for another app on a shared issuer like `accounts.google.com` signs in to yours.
-- Key users on `tokenIdentifier` (issuer plus subject) when more than one provider is configured. `subject` alone can collide.
+- How to resolve the caller depends on the provider:
+  - Clerk, WorkOS, Auth0, and other outside providers: key users on `tokenIdentifier` (issuer plus subject). `subject` alone can collide when more than one provider is configured.
+  - Convex Auth v2 (`setupConvexAuth`): call `getAuthUserId(ctx)` from `@convex-dev/auth/server`. The token names a session, not a user, so `subject` and `tokenIdentifier` change at every sign in. Ownership checks, rate limit keys, and stored owner ids built on them break. The ledger lists files that read them.
+  - `getAuthUserId` also returns null once a session is signed out, revoked, or expired. `ctx.auth.getUserIdentity()` alone accepts the token until it runs out, one minute by default.
+- A session that has not finished sign in (email not verified, second factor pending) cannot read or write data. Check it in the function, not in the UI.
 - Use explicit table ids: `ctx.db.get("tasks", id)`. The `explicit-table-ids` lint rule and `npx @convex-dev/codemod@latest explicit-ids` convert old calls. It stops an id from one table being passed where another was expected.
 
 ## 21. Status moves are checked on the server
@@ -230,6 +239,19 @@ A `status` field, or a set of booleans that act like one, is a state machine eve
 - For the full map of every machine, including bugs and design gaps with no attacker path, run the `state-machines` skill. Only moves an attacker can reach are findings here.
 
 Finding gate: an attacker calls the mutation with `curl` and lands the row in a state the UI never allows, or runs a one time move twice. Report the start state, the call, and the end state. A missing transition map with no reachable bad move is a hardening note, not a finding.
+
+## 22. Preview sites are public
+
+Source: an attack [Cloudflare reported](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) in December 2026. The attacker guessed numbered preview addresses, found thousands of test reports, then read sessions through a second address that lacked the main domain's protection.
+
+- Treat every preview URL as known. Branch names and PR numbers are easy to guess, and links get shared.
+- Each preview gets its own Convex preview deployment, built with a preview deploy key. A preview frontend that points at the production deployment is production with unreviewed code.
+- Preview data is fake. Read the function passed to `--preview-run` and confirm it never copies production rows. It must be internal (rule 7).
+- Project default env vars for preview hold test keys only. List names in the dashboard or with `npx convex env default`, and never print values.
+- Test reports, coverage, source maps, and internal docs stay out of the published folder. The scanner checks `public/`, `static/`, and the Vite and Next.js configs. Keep reports as private CI artifacts.
+- Every address that serves the app gives the same answer to a signed out caller: the custom domain, the host's default domain, previews, and the default `*.convex.cloud` and `*.convex.site` addresses. When auth lives inside each function (rule 3), this holds on its own. A password page or proxy on one domain protects only that domain.
+
+Finding gate: name the preview address or file and what a signed out visitor gets from it, such as real user rows, a working key, or a paid call. A public preview with fake data and enforced auth is not a finding.
 
 ## Component boundaries
 
@@ -295,7 +317,7 @@ export const updateTask = mutation({
 });
 ```
 
-`getCurrentUser` looks the user up through a `by_tokenIdentifier` index using `identity.tokenIdentifier` and throws when there is no identity. Define it once in `convex/lib/auth.ts` and use it everywhere.
+`getCurrentUser` resolves the caller the way rule 20 describes for your auth provider, and throws when there is none. Define it once in `convex/lib/auth.ts` and use it everywhere.
 
 ## Common mistakes
 
@@ -303,7 +325,7 @@ export const updateTask = mutation({
 | --- | --- | --- |
 | Checking auth in the React component only | Anyone can call the function with `curl` or a script | Check in the handler |
 | `v.id("users")` argument for "the current user" | The client can pass any user's id | Derive it from `ctx.auth.getUserIdentity()` |
-| Comparing ownership to `identity.email` | Emails can be reused or unverified across providers | Compare to `user._id` looked up through `tokenIdentifier` |
+| Comparing ownership to `identity.email` | Emails can be reused or unverified across providers | Compare to the caller's `user._id`, resolved as in rule 20 |
 | Treating `internalMutation` as safe without tracing callers | The public function that calls or schedules it may pass unverified ids | Audit the call site, not just the internal function |
 | Mixing `return null` and `throw` for the same case | Response differences reveal which records exist | Return the same result for "not found" and "not yours" |
 | Rate limiting only in the client | Attackers skip the client | Use `@convex-dev/rate-limiter` inside the mutation or action |
